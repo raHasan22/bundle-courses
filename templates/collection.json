@@ -1,0 +1,134 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "srs_all_course_hero_yMjyYL": {
+      "type": "srs-all-course-hero",
+      "name": "SA All Course Hero",
+      "settings": {
+        "background_image": "shopify://shop_images/Group_11.png",
+        "title": "Artificial Intelligence Courses and Certifications",
+        "description": "Learn Artificial Intelligence, earn certificates with paid and free online courses from Harvard, Stanford, MIT, University of Pennsylvania and other top universities around the world. Read reviews to decide if a class is right for you.",
+        "show_primary_button": true,
+        "primary_button_text": "Follow",
+        "primary_button_url": "#FacetFiltersForm",
+        "show_secondary_text": true,
+        "secondary_text": "17,844 courses",
+        "section_padding_top": 20,
+        "section_padding_bottom": 20,
+        "content_padding_top": 55,
+        "content_padding_left": 50,
+        "content_padding_right": 50,
+        "actions_padding_bottom": 20,
+        "actions_padding_left": 50,
+        "actions_padding_right": 50
+      }
+    },
+    "srs_feature_course_Kf9D4n": {
+      "type": "srs-feature-course",
+      "blocks": {
+        "course_9hTpkP": {
+          "type": "course",
+          "settings": {
+            "course_title": "Deep Learning Courses",
+            "course_subtitle": "Neural Networks Courses",
+            "course_link": "shopify://products/beginning-python"
+          }
+        },
+        "course_rR4UeN": {
+          "type": "course",
+          "settings": {
+            "course_title": "Machine Learning Courses",
+            "course_subtitle": "Python Courses",
+            "course_link": "shopify://products/beginning-python"
+          }
+        },
+        "course_GqCajw": {
+          "type": "course",
+          "settings": {
+            "course_title": "Data Science Courses",
+            "course_subtitle": "Computer Vision Courses",
+            "course_link": "shopify://products/foundations-of-nutrition-and-healthy-eating"
+          }
+        },
+        "course_ftNXyx": {
+          "type": "course",
+          "settings": {
+            "course_title": "TensorFlow Courses",
+            "course_subtitle": "Natural Language Processing (NLP) Courses",
+            "course_link": "shopify://products/javascript-basics"
+          }
+        }
+      },
+      "block_order": [
+        "course_9hTpkP",
+        "course_rR4UeN",
+        "course_GqCajw",
+        "course_ftNXyx"
+      ],
+      "name": "SA Feature Course Section",
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 20
+      }
+    },
+    "srs_cta_article_section_LNwKNF": {
+      "type": "srs-cta-article-section",
+      "name": "SA Article CTA Slider",
+      "settings": {
+        "section_title": "",
+        "section_padding": 10,
+        "featured_image": "shopify://shop_images/Hero_Background.png",
+        "featured_category": "Best Courses Guides",
+        "featured_title": "Class Central's Top Ai Courses",
+        "featured_description": "We've picked the best online courses to learn Ai from the Class Central catalog. Some courses are concise and get you up to speed in no time, others will be more comprehensive.",
+        "featured_button_text": "Read the Guide",
+        "featured_button_link": "shopify://blogs/news",
+        "blog_handle": "news",
+        "slider_posts_limit": 7
+      }
+    },
+    "banner": {
+      "type": "main-collection-banner",
+      "settings": {
+        "show_collection_description": true,
+        "show_collection_image": false,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 16,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-1",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none",
+        "enable_filtering": true,
+        "filter_type": "horizontal",
+        "enable_sorting": true,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "srs_all_course_hero_yMjyYL",
+    "srs_feature_course_Kf9D4n",
+    "srs_cta_article_section_LNwKNF",
+    "banner",
+    "product-grid"
+  ]
+}

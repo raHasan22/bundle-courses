@@ -1,0 +1,795 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<style>
+    .srs-news-section {
+        font-family: 'Everyday Sans', sans-serif;
+        padding: {{ section.settings.section_padding }}px 0;
+        background-color: #ffffff;
+    }
+    .srs-news-section *{
+        margin: 0;
+        padding: 0;
+        letter-spacing: normal;
+        line-height: normal;
+    }
+    .srs-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .srs-section-title {
+        color: #101828;
+        font-size: 36px;
+        font-weight: 700;
+        line-height: 44px;
+        margin-bottom: 50px;
+    }
+
+    .srs-content-wrapper {
+        display: flex;
+        align-items: flex-start;
+        gap: 32px;
+    }
+
+    .srs-left-side {
+        max-width: 462px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .srs-right-side {
+        flex: 1;
+        max-width: calc(100% - 502px);
+    }
+
+    /* Featured card styles */
+    .srs-featured-card {
+        background: linear-gradient(180deg, rgba(138, 176, 242, 0.20) 0%, rgba(176, 202, 246, 0.20) 58%, rgba(84, 140, 236, 0.16) 100%);
+        border-radius: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        max-width: 450px;
+        width: 100%;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .srs-featured-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+    }
+
+    .srs-featured-image img {
+        width: 100%;
+        height: 100%;
+        border-radius: 24px;
+        object-fit: cover;
+    }
+
+    .srs-featured-content {
+        padding: 48px 37px;
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        width: 100%;
+        z-index: 2;
+        position: relative;
+    }
+
+    .srs-featured-text {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        width: 100%;
+        position: relative;
+        z-index: 3;
+    }
+
+    .srs-featured-category {
+        color: #0053E2;
+        font-size: 15.62px;
+        font-family: 'Source Sans Pro', sans-serif;
+        font-weight: 700;
+        text-transform: uppercase;
+        line-height: 22.40px;
+    }
+
+    .srs-featured-title {
+        color: #00235F;
+        font-size: 40px;
+        font-family: 'Everyday Sans', sans-serif;
+        font-weight: 700;
+        line-height: 48px;
+        margin: 0;
+        max-width: 388px;
+    }
+
+    .srs-featured-description {
+        color: #344054;
+        font-size: 16px;
+        font-family: 'Everyday Sans', sans-serif;
+        font-weight: 400;
+        line-height: 24px;
+        margin: 0;
+        max-width: 428px;
+    }
+
+    .srs-featured-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: #0053E2;
+        border-radius: 48px;
+        padding: 12px 32px;
+        color: white;
+        font-size: 16px;
+        font-family: 'Everyday Sans', sans-serif;
+        font-weight: 500;
+        line-height: 24px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        max-width: fit-content;
+        position: relative;
+        z-index: 3;
+    }
+
+    .srs-featured-button:hover {
+        background: #0041B3;
+        transform: translateY(-2px);
+    }
+
+    .srs-featured-button svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    /* Left side card styles */
+    .srs-left-card {
+        background: #FEFEFE;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        text-decoration: none;
+        transition: transform 0.3s ease;
+    }
+
+    .srs-left-card:hover {
+        transform: translateY(-2px);
+    }
+
+    .srs-left-card img {
+        width: 167px;
+        height: 136px;
+        border-radius: 8px;
+        object-fit: cover;
+    }
+
+    .srs-left-card-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .srs-card-meta {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .srs-category-tag {
+        padding: 4px 12px;
+        background: rgba(0, 59, 160, 0.10);
+        border-radius: 24px;
+        color: #00235F;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 20px;
+    }
+
+    .srs-date {
+        color: #667085;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 18px;
+    }
+
+    .srs-card-title {
+        color: #191919;
+        font-size: 18px;
+        font-weight: 500;
+        line-height: 28px;
+    }
+
+    /* Right side slider styles */
+    .srs-slider-container {
+        position: relative;
+    }
+
+    .srs-slider-wrapper {
+        overflow: hidden;
+    }
+
+    .srs-slide {
+        background: #FEFEFE;
+        border-radius: 8px;
+        display: flex;
+        flex-direction: column;
+        text-decoration: none;
+        transition: transform 0.3s ease;
+    }
+
+    .srs-slide:hover {
+        transform: translateY(-2px);
+    }
+
+        .srs-slide img {
+        width: 100%;
+        height: 217px;
+        border-radius: 8px;
+        object-fit: cover;
+    }
+
+    .srs-slide-content {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        padding: 16px 10px 10px;
+        align-items: start;
+    }
+
+    .srs-slide-meta {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .srs-slide-category {
+        padding: 4px 12px;
+        background: rgba(0, 59, 160, 0.10);
+        border-radius: 24px;
+        color: #00235F;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 20px;
+    }
+
+    .srs-slide-date {
+        color: #667085;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 20px;
+    }
+
+    .srs-slide-title {
+        color: #191919;
+        font-size: 18px;
+        font-weight: 500;
+        line-height: 28px;
+    }
+
+    .srs-slide-description {
+        color: #667085;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 20px;
+    }
+
+    .srs-read-more-btn {
+        padding: 6px 16px;
+        background: #FFFDFF;
+        border: 1.13px solid #191919;
+        border-radius: 43px;
+        color: #191919;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 20px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .srs-read-more-btn:hover {
+        background: #191919;
+        color: #FFFDFF;
+    }
+
+    .srs-arrow-icon {
+        width: 10.90px;
+        height: 10.32px;
+        border: 1.72px solid currentColor;
+        transform: rotate(-180deg);
+    }
+
+    /* Swiper navigation arrows */
+    .srs-swiper-button-next,
+    .srs-swiper-button-prev {
+        transition: all 0.3s ease;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 10;
+        cursor: pointer;
+    }
+    .srs-swiper-button-next.swiper-button-disabled,
+    .srs-swiper-button-prev.swiper-button-disabled {
+        display: none;
+    }
+
+    .srs-swiper-button-prev {
+        left: -30px;
+    }
+
+    .srs-swiper-button-next {
+        right: -30px;
+    }
+
+    @media (min-width: 1301px) {
+        .srs-swiper-button-prev {
+            left: -40px;
+        }
+
+        .srs-swiper-button-next {
+            right: -40px;
+        }
+    }
+
+    .srs-swiper-button-next::after,
+    .srs-swiper-button-prev::after {
+        font-size: 16px;
+        font-weight: bold;
+    }
+    .srs-content-wrapper {
+        position: relative;
+    }
+    
+    .srs-content-wrapper::after {
+        content: "";
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, #FFFFFF 100%);
+        width: 100px;
+        height: 100%;
+        position: absolute;
+        right: 0;
+        top: 0;
+        z-index: 3;
+        pointer-events: none;
+    }
+
+    /* Desktop specific fixes */
+    @media (min-width: 1301px) {
+        .srs-content-wrapper {
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .srs-left-side {
+            max-width: 462px;
+            flex-shrink: 0;
+        }
+
+        .srs-right-side {
+            flex: 1;
+            max-width: calc(100% - 502px);
+        }
+
+        .srs-featured-card {
+            max-width: 100%;
+            height: auto;
+            min-height: 450px;
+        }
+
+        .srs-slider-container {
+            width: 100%;
+        }
+
+        .srs-slider-wrapper {
+            width: 100%;
+        }
+    }
+
+    /* Responsive design */
+    @media (max-width: 1300px) {
+        .srs-content-wrapper {
+            gap: 30px;
+        }
+
+        .srs-left-side {
+            max-width: 400px;
+        }
+
+        .srs-right-side {
+            max-width: calc(100% - 430px);
+        }
+
+        .srs-section-title {
+            font-size: 32px;
+            line-height: 40px;
+        }
+
+        .srs-featured-card {
+            max-width: 400px;
+        }
+
+        .srs-featured-title {
+            font-size: 32px;
+            line-height: 40px;
+        }
+    }
+
+    @media (max-width: 1024px) {
+        .srs-content-wrapper {
+            flex-direction: column;
+            gap: 30px;
+            padding-left: 30px;
+        }
+
+        .srs-left-side {
+            max-width: 100%;
+        }
+
+        .srs-right-side {
+            max-width: 100%;
+        }
+
+        .srs-section-title {
+            padding-left: 30px;
+        }
+
+        .srs-swiper-button-next,
+        .srs-swiper-button-prev {
+            display: none;
+        }
+
+        .srs-featured-card {
+            max-width: 100%;
+            padding: 40px 30px;
+        }
+
+        .srs-featured-title {
+            font-size: 36px;
+            line-height: 44px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .srs-news-section {
+            padding: 80px 0;
+        }
+.srs-featured-content{
+padding: 20px;
+}
+        .srs-container {
+            padding: 0 15px;
+        }
+
+        .srs-section-title {
+            font-size: 28px;
+            line-height: 36px;
+            padding-left: 15px;
+            margin-bottom: 30px;
+        }
+
+        .srs-content-wrapper {
+            padding-left: 15px;
+            gap: 30px;
+        }
+
+        .srs-left-side {
+            display: block;
+        }
+
+        .srs-right-side {
+            max-width: 100%;
+        }
+
+        .srs-featured-card {
+            padding: 30px 20px;
+        }
+
+        .srs-featured-title {
+            font-size: 28px;
+            line-height: 36px;
+        }
+
+        .srs-featured-description {
+            font-size: 14px;
+            line-height: 20px;
+        }
+
+        .srs-slide {
+            padding: 12px;
+        }
+
+        .srs-slide img {
+            height: 180px;
+        }
+
+        .srs-slide-title {
+            font-size: 16px;
+            line-height: 24px;
+        }
+
+        .srs-slide-description {
+            font-size: 13px;
+            line-height: 18px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .srs-news-section {
+            padding: 60px 0;
+        }
+
+        .srs-section-title {
+            font-size: 24px;
+            line-height: 32px;
+            padding-left: 10px;
+        }
+
+        .srs-content-wrapper {
+            padding-left: 10px;
+        }
+
+        .srs-featured-card {
+            padding: 20px 15px;
+        }
+
+        .srs-featured-title {
+            font-size: 24px;
+            line-height: 32px;
+        }
+
+        .srs-featured-category {
+            font-size: 14px;
+            line-height: 20px;
+        }
+
+        .srs-featured-button {
+            font-size: 14px;
+            padding: 10px 24px;
+        }
+
+        .srs-slide {
+            padding: 10px;
+        }
+
+        .srs-slide img {
+            height: 160px;
+        }
+
+        .srs-slide-title {
+            font-size: 15px;
+            line-height: 22px;
+        }
+
+        .srs-slide-meta {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .srs-read-more-btn {
+            font-size: 13px;
+            padding: 5px 12px;
+        }
+    }
+</style>
+
+{% assign blog_handle = section.settings.blog_handle | default: 'news' %}
+{% assign blog = blogs[blog_handle] %}
+{% assign posts = blog.articles | limit: section.settings.slider_posts_limit %}
+
+<section class="srs-news-section">
+    <div class="srs-container">
+        <h1 class="srs-section-title">{{ section.settings.section_title }}</h1>
+        <div class="srs-content-wrapper">
+            <div class="srs-left-side">
+                <div class="srs-featured-card">
+                    <div class="srs-featured-image">
+                        {% if section.settings.featured_image %}
+                            <img src="{{ section.settings.featured_image | img_url: '495x450', crop: 'center' }}" alt="{{ section.settings.featured_title | escape }}" />
+                        {% else %}
+                            <img src="https://placehold.co/495x450" alt="{{ section.settings.featured_title | escape }}" />
+                        {% endif %}
+                    </div>
+                    <div class="srs-featured-content">
+                        <div class="srs-featured-text">
+                            <span class="srs-featured-category">{{ section.settings.featured_category | default: "Best Courses Guides" }}</span>
+                            <h2 class="srs-featured-title">{{ section.settings.featured_title | default: "Class Central's Top Ai Courses" }}</h2>
+                            <p class="srs-featured-description">{{ section.settings.featured_description | default: "We've picked the best online courses to learn Ai from the Class Central catalog. Some courses are concise and get you up to speed in no time, others will be more comprehensive." }}</p>
+                        </div>
+                        {% if section.settings.featured_button_link %}
+                            <a href="{{ section.settings.featured_button_link }}" class="srs-featured-button">
+                                <span>{{ section.settings.featured_button_text | default: "Read the Guide" }}</span>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="srs-right-side">
+                <div class="srs-slider-container">
+                    <div class="srs-slider-wrapper swiper">
+                        <div class="swiper-wrapper">
+                            {% for article in posts limit: section.settings.slider_posts_limit %}
+                                <div class="swiper-slide">
+                                    <a href="{{ article.url }}" class="srs-slide">
+                                        {% if article.image %}
+                                            <img src="{{ article.image | img_url: '268x217', crop: 'center' }}" alt="{{ article.title | escape }}" />
+                                        {% else %}
+                                            <img src="https://placehold.co/268x217" alt="{{ article.title | escape }}" />
+                                        {% endif %}
+                                        <div class="srs-slide-content">
+                                            <div class="srs-slide-meta">
+                                                {% if article.tags.size > 0 %}
+                                                    <span class="srs-slide-category">{{ article.tags.first }}</span>
+                                                {% endif %}
+                                                <time class="srs-slide-date">{{ article.published_at | date: '%b %d, %Y' }}</time>
+                                            </div>
+                                            <h3 class="srs-slide-title">{{ article.title }}</h3>
+                                            <p class="srs-slide-description">{{ article.excerpt_or_content | strip_html | truncate: 100 }}</p>
+                                            <span class="srs-read-more-btn">
+                                                Read More
+                                                <svg width="13" height="14" viewBox="0 0 13 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M1.00002 6.99991L11.8959 6.99991M11.8959 6.99991L6.73471 12.1611M11.8959 6.99991L6.73471 1.83868" stroke="#191919" stroke-width="1.72041" stroke-linecap="round" stroke-linejoin="round"/>
+                                                </svg>
+                                            </span>
+                                        </div>
+                                    </a>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="srs-swiper-button-prev">
+                        <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M30 59.25C13.8457 59.25 0.750001 46.1543 0.750003 30C0.750004 13.8457 13.8457 0.749996 30 0.749997C46.1543 0.749999 59.25 13.8457 59.25 30C59.25 46.1543 46.1543 59.25 30 59.25Z" fill="white"/>
+                            <path d="M30 59.25C13.8457 59.25 0.750001 46.1543 0.750003 30C0.750004 13.8457 13.8457 0.749996 30 0.749997C46.1543 0.749999 59.25 13.8457 59.25 30C59.25 46.1543 46.1543 59.25 30 59.25Z" stroke="#191919" stroke-width="1.5"/>
+                            <path d="M34.5 21L25.5 30L34.5 39" stroke="#191919" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="srs-swiper-button-next">
+                        <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M30 0.75C46.1543 0.75 59.25 13.8457 59.25 30C59.25 46.1543 46.1543 59.25 30 59.25C13.8457 59.25 0.75 46.1543 0.75 30C0.75 13.8457 13.8457 0.75 30 0.75Z" fill="white"/>
+                            <path d="M30 0.75C46.1543 0.75 59.25 13.8457 59.25 30C59.25 46.1543 46.1543 59.25 30 59.25C13.8457 59.25 0.75 46.1543 0.75 30C0.75 13.8457 13.8457 0.75 30 0.75Z" stroke="#191919" stroke-width="1.5"/>
+                            <path d="M25.5 39L34.5 30L25.5 21" stroke="#191919" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+    const swiper = new Swiper('.srs-slider-wrapper', {
+        slidesPerView: 3,
+        spaceBetween: 20,
+        navigation: {
+            nextEl: '.srs-swiper-button-next',
+            prevEl: '.srs-swiper-button-prev',
+        },
+        breakpoints: {
+            320: {
+                slidesPerView: 1,
+                spaceBetween: 10
+            },
+            480: {
+                slidesPerView: 1,
+                spaceBetween: 12
+            },
+            768: {
+                slidesPerView: 2,
+                spaceBetween: 15
+            },
+            1024: {
+                slidesPerView: 2,
+                spaceBetween: 20
+            },
+            1300: {
+                slidesPerView: 3,
+                spaceBetween: 20
+            }
+        }
+    });
+</script>
+
+{% schema %}
+{
+  "name": "SA Article CTA Slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "Get the latest news and analysis in online education."
+    },
+    {
+      "type": "range",
+      "id": "section_padding",
+      "label": "Section Padding",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 120,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Featured Card Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "featured_image",
+      "label": "Featured Card Image"
+    },
+    {
+      "type": "text",
+      "id": "featured_category",
+      "label": "Featured Category",
+      "default": "Best Courses Guides"
+    },
+    {
+      "type": "text",
+      "id": "featured_title",
+      "label": "Featured Title",
+      "default": "Class Central's Top Ai Courses"
+    },
+    {
+      "type": "textarea",
+      "id": "featured_description",
+      "label": "Featured Description",
+      "default": "We've picked the best online courses to learn Ai from the Class Central catalog. Some courses are concise and get you up to speed in no time, others will be more comprehensive."
+    },
+    {
+      "type": "text",
+      "id": "featured_button_text",
+      "label": "Featured Button Text",
+      "default": "Read the Guide"
+    },
+    {
+      "type": "url",
+      "id": "featured_button_link",
+      "label": "Featured Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Slider Settings"
+    },
+    {
+      "type": "blog",
+      "id": "blog_handle",
+      "label": "Blog",
+      "info": "Select the blog to display articles from"
+    },
+    {
+      "type": "range",
+      "id": "slider_posts_limit",
+      "label": "Slider Posts Limit",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "default": 5
+    }
+  ],
+  "presets": [
+    {
+      "name": "SA Article CTA Slider",
+      "category": "Content"
+    }
+  ]
+}
+{% endschema %}

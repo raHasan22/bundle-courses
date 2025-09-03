@@ -1,0 +1,1522 @@
+{% style %}
+    .rh-get-free-features-section{
+    background-color: {{ section.settings.background_color }};
+    padding: {{ section.settings.section_padding_top }}px {{ section.settings.section_padding_horizontal }}px {{ section.settings.section_padding_bottom }}px;
+    letter-spacing: normal;
+}
+
+.rh-get-free-features-section .container_rh{
+    max-width: 1400px;
+    margin: 0 auto;
+    background: {{ section.settings.container_background_color }};
+    border-radius: {{ section.settings.container_border_radius }}px;
+    overflow: hidden;
+    position: relative;
+    min-height: {{ section.settings.container_min_height }}px;
+}
+
+/* Main Banner */
+.rh__main-banner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: {{ section.settings.banner_gap }}px;
+    padding: {{ section.settings.banner_padding }}px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* Background decorative circles */
+.rh__bg-circle {
+    content: "";
+    position: absolute;
+    height: 95%;
+    width: 263px;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    {% if section.settings.left_bg_image %}
+        background: url({{ section.settings.left_bg_image | img_url: '263x500' }});
+    {% else %}
+        background: url('https://dummyimage.com/263x500/0053E2/ffffff&text=');
+    {% endif %}
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: right center;
+    z-index: 1;
+    display: block !important;
+}
+
+.rh__bg-circle-1 {
+    content: "";
+    position: absolute;
+    height: 95%;
+    width: 263px;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    {% if section.settings.right_bg_image %}
+        background: url({{ section.settings.right_bg_image | img_url: '263x500' }});
+    {% else %}
+        background: url('https://dummyimage.com/263x500/0053E2/ffffff&text=');
+    {% endif %}
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: left center;
+    z-index: 1;
+    display: block !important;
+}
+
+.rh__bg-box {
+    content: "";
+    position: absolute;
+    width: 95%;
+    height: 150%;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    {% if section.settings.grid_bg_image %}
+        background: url({{ section.settings.grid_bg_image | img_url: '800x600' }});
+    {% else %}
+        background: url('https://dummyimage.com/800x600/0053E2/ffffff&text=');
+    {% endif %}
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center bottom;
+    z-index: 1;
+    display: block !important;
+}
+
+/* Left Column - Statistics Cards */
+.rh__left-column {
+    display: flex;
+    flex-direction: column;
+    gap: {{ section.settings.stat_cards_gap }}px;
+    z-index: 1;
+    order: 2;
+}
+
+.rh__stat-card {
+    padding: {{ section.settings.stat_card_padding }}px;
+    background: {{ section.settings.stat_card_background }};
+    border-radius: {{ section.settings.stat_card_border_radius }}px;
+    display: flex;
+    flex-direction: column;
+    gap: {{ section.settings.stat_card_content_gap }}px;
+}
+
+.rh__stat-header {
+    display: flex;
+    align-items: flex-start;
+    gap: {{ section.settings.stat_header_gap }}px;
+}
+
+.rh__stat-icon {
+    min-width: {{ section.settings.stat_icon_size }}px;
+    height: {{ section.settings.stat_icon_size }}px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.rh__stat-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.rh__icon-wrapper {
+    position: relative;
+    overflow: hidden;
+    width: 28px;
+    height: 28px;
+}
+
+.rh__icon-person {
+    width: 24.83px;
+    height: 25.73px;
+    background: white;
+    position: absolute;
+    left: 1.59px;
+    top: 1.14px;
+}
+
+
+.rh__list-icon {
+    width: 21px;
+    height: 16.33px;
+    outline: 2.40px white solid;
+    outline-offset: -1.20px;
+    left: 3.50px;
+    top: 5.83px;
+}
+
+.rh__stat-content {
+    display: flex;
+    flex-direction: column;
+    gap: {{ section.settings.stat_content_gap }}px;
+    flex: 1;
+}
+
+.rh__stat-number {
+    color: {{ section.settings.stat_number_color }};
+    font-size: {{ section.settings.stat_number_font_size }}px;
+    font-family: 'Everyday Sans', sans-serif;
+    font-weight: 700;
+    line-height: {{ section.settings.stat_number_line_height }}px;
+}
+
+.rh__stat-label {
+    color: {{ section.settings.stat_label_color }};
+    font-size: {{ section.settings.stat_label_font_size }}px;
+    font-family: 'Everyday Sans', sans-serif;
+    font-weight: 500;
+    line-height: {{ section.settings.stat_label_line_height }}px;
+}
+
+.rh__stat-delta {
+    align-items: center;
+}
+
+.rh__delta-icon {
+    color: {{ section.settings.delta_icon_color }};
+    font-size: {{ section.settings.delta_font_size }}px;
+    font-family: 'Everyday Sans', sans-serif;
+    font-weight: 500;
+    line-height: {{ section.settings.delta_line_height }}px;
+}
+
+.rh__delta-number {
+    color: {{ section.settings.delta_number_color }};
+    font-size: {{ section.settings.delta_font_size }}px;
+    font-family: 'Everyday Sans', sans-serif;
+    font-weight: 500;
+    line-height: {{ section.settings.delta_line_height }}px;
+}
+
+.rh__delta-text {
+    color: {{ section.settings.delta_text_color }};
+    font-size: {{ section.settings.delta_font_size }}px;
+    font-family: 'Everyday Sans', sans-serif;
+    font-weight: 500;
+    line-height: {{ section.settings.delta_line_height }}px;
+}
+
+/* Center Content */
+.rh__center-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: {{ section.settings.center_content_gap }}px;
+    z-index: 1;
+    text-align: center;
+    order: 1;
+}
+
+.rh__content-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: {{ section.settings.content_wrapper_gap }}px;
+}
+
+.rh__signup-banner {
+    padding: {{ section.settings.signup_banner_padding }}px;
+    background: {{ section.settings.signup_banner_background }};
+    box-shadow: {{ section.settings.signup_banner_shadow }};
+    border-radius: {{ section.settings.signup_banner_border_radius }}px;
+    outline: {{ section.settings.signup_banner_outline }}px {{ section.settings.signup_banner_outline_color }} solid;
+    outline-offset: -{{ section.settings.signup_banner_outline }}px;
+    display: flex;
+    align-items: center;
+    gap: {{ section.settings.signup_banner_gap }}px;
+}
+
+.rh__signup-icon {
+    width: {{ section.settings.signup_icon_size }}px;
+    height: {{ section.settings.signup_icon_size }}px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.rh__signup-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: brightness(0) invert(1); /* Makes icon white */
+}
+
+.rh__icon-dot {
+    width: 9px;
+    height: 9px;
+    border: 1.62px white solid;
+    position: absolute;
+    left: 7.57px;
+    top: 3.25px;
+}
+
+.rh__icon-line {
+    width: 17px;
+    height: 9px;
+    border: 1.62px white solid;
+    position: absolute;
+    left: 3.46px;
+    top: 14.06px;
+}
+
+.rh__icon-circle {
+    width: 5px;
+    height: 5px;
+    background: white;
+    position: absolute;
+    left: 17.85px;
+    top: 9.19px;
+}
+
+.rh__signup-text {
+    color: {{ section.settings.signup_text_color }};
+    font-size: {{ section.settings.signup_text_font_size }}px;
+    font-family: 'Everyday Sans', sans-serif;
+    font-weight: 500;
+    line-height: {{ section.settings.signup_text_line_height }}px;
+}
+
+.rh__main-heading {
+    color: {{ section.settings.main_heading_color }};
+    font-size: {{ section.settings.main_heading_font_size }}px;
+    font-family: 'Everyday Sans', sans-serif;
+    font-weight: 700;
+    line-height: {{ section.settings.main_heading_line_height }}px;
+    max-width: {{ section.settings.main_heading_max_width }}px;
+}
+
+.rh__cta-button {
+    padding: {{ section.settings.cta_button_padding_top }}px {{ section.settings.cta_button_padding_right }}px {{ section.settings.cta_button_padding_bottom }}px {{ section.settings.cta_button_padding_left }}px;
+    background: {{ section.settings.cta_button_background }};
+    border-radius: {{ section.settings.cta_button_border_radius }}px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    text-decoration: none;
+}
+
+.rh__cta-button:hover {
+    transform: translateY(-2px);
+}
+
+.rh__button-text {
+    color: {{ section.settings.cta_button_text_color }};
+    font-size: {{ section.settings.cta_button_font_size }}px;
+    font-family: 'Everyday Sans', sans-serif;
+    font-weight: 500;
+    line-height: {{ section.settings.cta_button_line_height }}px;
+}
+
+/* Right Column - Image Cards */
+.rh__right-column {
+    display: flex;
+    flex-direction: column;
+    gap: {{ section.settings.image_cards_gap }}px;
+    z-index: 1;
+    order: 3;
+}
+
+.rh__image-card {
+    flex: 1;
+    padding: {{ section.settings.image_card_padding }}px;
+    background: {{ section.settings.image_card_background }};
+    box-shadow: {{ section.settings.image_card_shadow }};
+    border-radius: {{ section.settings.image_card_border_radius }}px;
+    outline: {{ section.settings.image_card_outline }}px {{ section.settings.image_card_outline_color }} solid;
+    outline-offset: -{{ section.settings.image_card_outline }}px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: {{ section.settings.image_card_content_gap }}px;
+    min-height: {{ section.settings.image_card_min_height }}px;
+}
+
+
+
+.rh__card-content {
+    display: flex;
+    flex-direction: column;
+    gap: {{ section.settings.card_content_gap }}px;
+}
+
+.rh__card-number {
+    text-align: center;
+    color: {{ section.settings.card_number_color }};
+    font-size: {{ section.settings.card_number_font_size }}px;
+    font-family: 'Everyday Sans', sans-serif;
+    font-weight: 700;
+    line-height: {{ section.settings.card_number_line_height }}px;
+}
+
+.rh__card-label {
+    color: {{ section.settings.card_label_color }};
+    font-size: {{ section.settings.card_label_font_size }}px;
+    font-family: 'Everyday Sans', sans-serif;
+    font-weight: 700;
+    line-height: {{ section.settings.card_label_line_height }}px;
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 767px) {
+    .rh-get-free-features-section {
+        padding: 30px 15px 30px;
+    }
+    
+    .rh__main-banner {
+        padding: 25px 15px;
+        min-height: auto;
+        gap: 25px;
+    }
+    
+    .rh__main-heading {
+        font-size: 24px;
+        line-height: 32px;
+        max-width: 100%;
+    }
+    
+    .rh__stat-card {
+        padding: 15px;
+    }
+    
+    .rh__stat-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+    }
+    
+    .rh__stat-content {
+        align-items: center;
+    }
+    
+    .rh__stat-icon {
+        min-width: 48px;
+        height: 48px;
+        padding: 12px;
+    }
+    
+    .rh__stat-number {
+        font-size: 20px;
+        line-height: 28px;
+    }
+    
+    .rh__stat-label {
+        font-size: 14px;
+        line-height: 20px;
+    }
+    
+    .rh__image-card {
+        padding: 25px;
+        min-height: 180px;
+    }
+    
+    .rh__card-number {
+        font-size: 36px;
+        line-height: 44px;
+    }
+    
+    .rh__card-label {
+        font-size: 18px;
+        line-height: 22px;
+    }
+    
+    .rh__signup-banner {
+        padding: 8px 12px;
+        gap: 5px;
+        border-radius: 60px;
+    }
+    
+    .rh__signup-text {
+        font-size: 13px;
+        line-height: 18px;
+    }
+    
+    .rh__cta-button {
+        padding: {{ section.settings.cta_button_padding_top }}px {{ section.settings.cta_button_padding_right }}px {{ section.settings.cta_button_padding_bottom }}px {{ section.settings.cta_button_padding_left }}px;
+    }
+    
+    .rh__button-text {
+        font-size: 16px;
+        line-height: 24px;
+    }
+    
+    .rh__delta-text,
+    .rh__delta-number,
+    .rh__delta-icon {
+        font-size: 12px;
+        line-height: 16px;
+    }
+    
+    .rh__stat-delta{
+        text-align: center;
+    }
+}
+
+/* Small Mobile Responsive Design */
+@media (max-width: 480px) {
+    .rh-get-free-features-section {
+        padding: 20px 10px 20px;
+    }
+    
+    .rh__main-banner {
+        padding: 20px 10px;
+        gap: 20px;
+        border-radius: 16px;
+    }
+    
+    .rh__main-heading {
+        font-size: 20px;
+        line-height: 28px;
+    }
+    
+    .rh__stat-card {
+        padding: 12px;
+        border-radius: 16px;
+    }
+    
+    .rh__stat-icon {
+        min-width: 40px;
+        height: 40px;
+        padding: 10px;
+    }
+    
+    .rh__stat-number {
+        font-size: 18px;
+        line-height: 24px;
+    }
+    
+    .rh__stat-label {
+        font-size: 12px;
+        line-height: 16px;
+    }
+    
+    .rh__image-card {
+        padding: 20px;
+        min-height: 150px;
+        border-radius: 16px;
+    }
+    
+    .rh__card-number {
+        font-size: 32px;
+        line-height: 38px;
+    }
+    
+    .rh__card-label {
+        font-size: 16px;
+        line-height: 20px;
+    }
+    
+    .rh__signup-banner {
+        padding: 6px 10px;
+        border-radius: 40px;
+    }
+    
+    .rh__signup-text {
+        font-size: 12px;
+        line-height: 16px;
+    }
+    
+    .rh__cta-button {
+        padding: {{ section.settings.cta_button_padding_top }}px {{ section.settings.cta_button_padding_right }}px {{ section.settings.cta_button_padding_bottom }}px {{ section.settings.cta_button_padding_left }}px;
+        border-radius: 30px;
+    }
+    
+    .rh__button-text {
+        font-size: 14px;
+        line-height: 20px;
+    }
+    
+    .rh__delta-text,
+    .rh__delta-number,
+    .rh__delta-icon {
+        font-size: 11px;
+        line-height: 14px;
+    }
+}
+
+/* Tablet Responsive Design */
+@media (min-width: 768px) {
+    .rh__main-banner {
+        grid-template-columns: 1fr 2fr 1fr;
+        gap: 20px;
+        padding: 40px;
+    }
+    
+    .rh__left-column, .rh__right-column {
+        order: unset;
+    }
+    
+    .rh__center-content {
+        order: unset;
+    }
+    
+    .rh__main-heading {
+        font-size: 42px;
+        line-height: 52px;
+    }
+    
+    .rh__card-number {
+        font-size: 54px;
+        line-height: 64px;
+    }
+    
+    .rh__bg-circle,
+    .rh__bg-circle-1,
+    .rh__bg-box {
+        display: block;
+    }
+}
+
+/* Desktop Responsive Design */
+@media (min-width: 1024px) {
+    .rh__main-banner {
+        grid-template-columns: 1fr 2fr 1fr;
+        gap: 30px;
+        padding: 50px;
+    }
+    
+    .rh__main-heading {
+        font-size: 52px;
+        line-height: 62px;
+    }
+    
+    .rh__card-number {
+        font-size: 60px;
+        line-height: 72px;
+    }
+    
+    .rh__stat-card {
+        padding: 20px;
+    }
+    
+    .rh__image-card {
+        padding: 45px;
+        min-height: 250px;
+    }
+}
+
+/* Large Desktop Responsive Design */
+@media (min-width: 1200px) {
+    .rh__main-banner {
+        grid-template-columns: 1fr 2fr 1fr;
+        gap: 40px;
+        padding: 60px;
+    }
+    
+    .rh__main-heading {
+        font-size: 58px;
+        line-height: 68px;
+    }
+    
+    .rh__card-number {
+        font-size: 66px;
+        line-height: 78px;
+    }
+}
+
+{% endstyle %}
+<div class="rh-get-free-features-section">
+        <div class="container_rh">
+          <div class="rh__bg-circle"></div>
+              <div class="rh__bg-circle-1"></div>
+              <div class="rh__bg-box"></div>
+            <div class="rh__main-banner">  
+                <!-- Left column - Statistics cards -->
+                <div class="rh__left-column">
+                    {% for block in section.blocks %}
+                        {% if block.type == 'stat_card' %}
+                        <div class="rh__stat-card" {{ block.shopify_attributes }}>
+                            <div class="rh__stat-header">
+                                <div class="rh__stat-icon">
+                                    {% if block.settings.stat_icon %}
+                                        <img src="{{ block.settings.stat_icon | img_url: '112x' }}" alt="{{ block.settings.stat_label }}">
+                                    {% else %}
+                                        <img src="https://dummyimage.com/56x56/0053E2/ffffff&text=" alt="{{ block.settings.stat_label }}">
+                                    {% endif %}
+                                </div>
+                                <div class="rh__stat-content">
+                                    <div class="rh__stat-number">{{ block.settings.stat_number }}</div>
+                                    <div class="rh__stat-label">{{ block.settings.stat_label }}</div>
+                                </div>
+                            </div>
+                            <div class="rh__stat-delta">
+                                <span class="rh__delta-icon">{{ block.settings.delta_icon | default: '✦' }}</span>
+                                <span class="rh__delta-number">{{ block.settings.delta_number }}</span>
+                                <span class="rh__delta-text">{{ block.settings.delta_text }}</span>
+                            </div>
+                        </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                
+                <!-- Center content -->
+                <div class="rh__center-content">
+                    <div class="rh__content-wrapper">
+                        <div class="rh__signup-banner">
+                            <div class="rh__signup-icon">
+                                {% if section.settings.signup_icon %}
+                                    <img src="{{ section.settings.signup_icon | img_url: '52x' }}" alt="{{ section.settings.signup_text }}">
+                                {% else %}
+                                    <img src="https://dummyimage.com/26x26/ffffff/ffffff&text=" alt="{{ section.settings.signup_text }}">
+                                {% endif %}
+                            </div>
+                            <div class="rh__signup-text">{{ section.settings.signup_text }}</div>
+                        </div>
+                        <div class="rh__main-heading">{{ section.settings.main_heading }}</div>
+                    </div>
+                     <a href="{{ section.settings.cta_button_link | default: '/account/register' }}" class="rh__cta-button">
+                         <div class="rh__button-text">{{ section.settings.cta_button_text }}</div>
+                     </a>
+                </div>
+                
+                <!-- Right column - Image cards -->
+                <div class="rh__right-column">
+                                         {% for block in section.blocks %}
+                         {% if block.type == 'image_card' %}
+                         <div class="rh__image-card" 
+                              style="{% if block.settings.background_image %}background-image: url({{ block.settings.background_image | img_url: '400x300' }}) !important;{% else %}background: linear-gradient(180deg, rgba(138, 176, 242, 0.20) 0%, rgba(176, 202, 246, 0.20) 58%, rgba(84, 140, 236, 0.16) 100%) !important;{% endif %}"
+                              {{ block.shopify_attributes }}>
+                             <div class="rh__card-content">
+                                 <div class="rh__card-number">{{ block.settings.card_number }}</div>
+                                 <div class="rh__card-label">{{ block.settings.card_label }}</div>
+                             </div>
+                         </div>
+                         {% endif %}
+                     {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% schema %}
+{
+  "name": "RH Free Features",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Layout"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Section Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Section Padding Top",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "section_padding_horizontal",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Section Padding Horizontal",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Section Padding Bottom",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "Container Settings"
+    },
+    {
+      "type": "color",
+      "id": "container_background_color",
+      "label": "Container Background Color",
+      "default": "#0053E2"
+    },
+    {
+      "type": "range",
+      "id": "container_border_radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Container Border Radius",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "container_min_height",
+      "min": 300,
+      "max": 800,
+      "step": 50,
+      "unit": "px",
+      "label": "Container Min Height",
+      "default": 500
+    },
+    {
+      "type": "header",
+      "content": "Banner Layout"
+    },
+    {
+      "type": "range",
+      "id": "banner_gap",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "Banner Gap",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "banner_padding",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "label": "Banner Padding",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Background Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "left_bg_image",
+      "label": "Left Background Image"
+    },
+    
+    {
+      "type": "image_picker",
+      "id": "right_bg_image",
+      "label": "Right Background Image"
+    },
+    
+    {
+      "type": "image_picker",
+      "id": "grid_bg_image",
+      "label": "Grid Background Image"
+    },
+    
+    {
+      "type": "header",
+      "content": "Statistics Cards"
+    },
+    {
+      "type": "range",
+      "id": "stat_cards_gap",
+      "min": 10,
+      "max": 40,
+      "step": 5,
+      "unit": "px",
+      "label": "Stat Cards Gap",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "stat_card_padding",
+      "min": 10,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Stat Card Padding",
+      "default": 18
+    },
+    {
+      "type": "color",
+      "id": "stat_card_background",
+      "label": "Stat Card Background",
+      "default": "#F2F3F8"
+    },
+    {
+      "type": "range",
+      "id": "stat_card_border_radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Stat Card Border Radius",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "stat_card_content_gap",
+      "min": 5,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Stat Card Content Gap",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "stat_header_gap",
+      "min": 5,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Stat Header Gap",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "stat_icon_size",
+      "min": 30,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Stat Icon Size",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "stat_content_gap",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "label": "Stat Content Gap",
+      "default": 4
+    },
+    {
+      "type": "color",
+      "id": "stat_number_color",
+      "label": "Stat Number Color",
+      "default": "#00235F"
+    },
+         {
+       "type": "range",
+       "id": "stat_number_font_size",
+       "min": 16,
+       "max": 40,
+       "step": 2,
+       "unit": "px",
+       "label": "Stat Number Font Size",
+       "default": 24
+     },
+     {
+       "type": "range",
+       "id": "stat_number_line_height",
+       "min": 20,
+       "max": 50,
+       "step": 2,
+       "unit": "px",
+       "label": "Stat Number Line Height",
+       "default": 32
+     },
+    {
+      "type": "color",
+      "id": "stat_label_color",
+      "label": "Stat Label Color",
+      "default": "#00235F"
+    },
+         {
+       "type": "range",
+       "id": "stat_label_font_size",
+       "min": 12,
+       "max": 24,
+       "step": 1,
+       "unit": "px",
+       "label": "Stat Label Font Size",
+       "default": 16
+     },
+     {
+       "type": "range",
+       "id": "stat_label_line_height",
+       "min": 16,
+       "max": 32,
+       "step": 2,
+       "unit": "px",
+       "label": "Stat Label Line Height",
+       "default": 24
+     },
+    {
+      "type": "color",
+      "id": "delta_icon_color",
+      "label": "Delta Icon Color",
+      "default": "#0053E2"
+    },
+    {
+      "type": "color",
+      "id": "delta_number_color",
+      "label": "Delta Number Color",
+      "default": "#0053E2"
+    },
+    {
+      "type": "color",
+      "id": "delta_text_color",
+      "label": "Delta Text Color",
+      "default": "#344054"
+    },
+         {
+       "type": "range",
+       "id": "delta_font_size",
+       "min": 10,
+       "max": 20,
+       "step": 1,
+       "unit": "px",
+       "label": "Delta Font Size",
+       "default": 14
+     },
+     {
+       "type": "range",
+       "id": "delta_line_height",
+       "min": 12,
+       "max": 28,
+       "step": 2,
+       "unit": "px",
+       "label": "Delta Line Height",
+       "default": 20
+     },
+    {
+      "type": "header",
+      "content": "Center Content"
+    },
+    {
+      "type": "range",
+      "id": "center_content_gap",
+      "min": 20,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "Center Content Gap",
+      "default": 35
+    },
+    {
+      "type": "range",
+      "id": "content_wrapper_gap",
+      "min": 10,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Content Wrapper Gap",
+      "default": 22
+    },
+    {
+      "type": "image_picker",
+      "id": "signup_icon",
+      "label": "Signup Icon"
+    },
+    {
+      "type": "text",
+      "id": "signup_text",
+      "label": "Signup Text",
+      "default": "13,645 sign ups in the past 7 days"
+    },
+    {
+      "type": "color",
+      "id": "signup_text_color",
+      "label": "Signup Text Color",
+      "default": "#ffffff"
+    },
+         {
+       "type": "range",
+       "id": "signup_text_font_size",
+       "min": 10,
+       "max": 24,
+       "step": 1,
+       "unit": "px",
+       "label": "Signup Text Font Size",
+       "default": 15
+     },
+     {
+       "type": "range",
+       "id": "signup_text_line_height",
+       "min": 14,
+       "max": 32,
+       "step": 2,
+       "unit": "px",
+       "label": "Signup Text Line Height",
+       "default": 22
+     },
+    {
+      "type": "range",
+      "id": "signup_icon_size",
+      "min": 20,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Signup Icon Size",
+      "default": 26
+    },
+    {
+      "type": "range",
+      "id": "signup_banner_padding",
+      "min": 5,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Signup Banner Padding",
+      "default": 9
+    },
+    {
+      "type": "color",
+      "id": "signup_banner_background",
+      "label": "Signup Banner Background",
+      "default": "rgba(255, 255, 255, 0.20)"
+    },
+    {
+      "type": "text",
+      "id": "signup_banner_shadow",
+      "label": "Signup Banner Shadow",
+      "default": "1px 9px 50px -8px rgba(139, 139, 139, 0.40)"
+    },
+         {
+       "type": "range",
+       "id": "signup_banner_border_radius",
+       "min": 20,
+       "max": 150,
+       "step": 5,
+       "unit": "px",
+       "label": "Signup Banner Border Radius",
+       "default": 120
+     },
+         {
+       "type": "range",
+       "id": "signup_banner_outline",
+       "min": 0,
+       "max": 5,
+       "step": 0.5,
+       "unit": "px",
+       "label": "Signup Banner Outline",
+       "default": 1.5
+     },
+    {
+      "type": "color",
+      "id": "signup_banner_outline_color",
+      "label": "Signup Banner Outline Color",
+      "default": "rgba(255, 255, 255, 0.20)"
+    },
+    {
+      "type": "range",
+      "id": "signup_banner_gap",
+      "min": 5,
+      "max": 15,
+      "step": 1,
+      "unit": "px",
+      "label": "Signup Banner Gap",
+      "default": 9
+    },
+    {
+      "type": "text",
+      "id": "main_heading",
+      "label": "Main Heading",
+      "default": "Get the most out of Class Central with a free account"
+    },
+    {
+      "type": "color",
+      "id": "main_heading_color",
+      "label": "Main Heading Color",
+      "default": "#ffffff"
+    },
+         {
+       "type": "range",
+       "id": "main_heading_font_size",
+       "min": 20,
+       "max": 80,
+       "step": 2,
+       "unit": "px",
+       "label": "Main Heading Font Size",
+       "default": 32
+     },
+     {
+       "type": "range",
+       "id": "main_heading_line_height",
+       "min": 24,
+       "max": 100,
+       "step": 2,
+       "unit": "px",
+       "label": "Main Heading Line Height",
+       "default": 40
+     },
+         {
+       "type": "range",
+       "id": "main_heading_max_width",
+       "min": 300,
+       "max": 800,
+       "step": 50,
+       "unit": "px",
+       "label": "Main Heading Max Width",
+       "default": 600
+     },
+    {
+      "type": "text",
+      "id": "cta_button_text",
+      "label": "CTA Button Text",
+      "default": "Sign up"
+    },
+    {
+      "type": "url",
+      "id": "cta_button_link",
+      "label": "CTA Button Link"
+    },
+    {
+      "type": "color",
+      "id": "cta_button_text_color",
+      "label": "CTA Button Text Color",
+      "default": "#101828"
+    },
+         {
+       "type": "range",
+       "id": "cta_button_font_size",
+       "min": 12,
+       "max": 24,
+       "step": 1,
+       "unit": "px",
+       "label": "CTA Button Font Size",
+       "default": 17
+     },
+     {
+       "type": "range",
+       "id": "cta_button_line_height",
+       "min": 16,
+       "max": 36,
+       "step": 2,
+       "unit": "px",
+       "label": "CTA Button Line Height",
+       "default": 26
+     },
+    {
+      "type": "range",
+      "id": "cta_button_padding_top",
+      "min": 8,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "CTA Button Padding Top",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "cta_button_padding_bottom",
+      "min": 8,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "CTA Button Padding Bottom",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "cta_button_padding_left",
+      "min": 8,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "CTA Button Padding Left",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "cta_button_padding_right",
+      "min": 8,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "CTA Button Padding Right",
+      "default": 13
+    },
+    {
+      "type": "color",
+      "id": "cta_button_background",
+      "label": "CTA Button Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "cta_button_border_radius",
+      "min": 20,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "CTA Button Border Radius",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Image Cards"
+    },
+    {
+      "type": "range",
+      "id": "image_cards_gap",
+      "min": 10,
+      "max": 40,
+      "step": 5,
+      "unit": "px",
+      "label": "Image Cards Gap",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "image_card_padding",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Image Card Padding",
+      "default": 38
+    },
+         {
+       "type": "text",
+       "id": "image_card_background",
+       "label": "Image Card Background",
+       "default": "linear-gradient(180deg, rgba(138, 176, 242, 0.20) 0%, rgba(176, 202, 246, 0.20) 58%, rgba(84, 140, 236, 0.16) 100%)"
+     },
+    {
+      "type": "text",
+      "id": "image_card_shadow",
+      "label": "Image Card Shadow",
+      "default": "1px 8px 40px -7px rgba(139, 139, 139, 0.10)"
+    },
+    {
+      "type": "range",
+      "id": "image_card_border_radius",
+      "min": 10,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Image Card Border Radius",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "image_card_outline",
+      "min": 0,
+      "max": 5,
+      "step": 0.5,
+      "unit": "px",
+      "label": "Image Card Outline",
+      "default": 2
+    },
+    {
+      "type": "color",
+      "id": "image_card_outline_color",
+      "label": "Image Card Outline Color",
+      "default": "rgba(138, 176, 242, 0.20)"
+    },
+    {
+      "type": "range",
+      "id": "image_card_content_gap",
+      "min": 5,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Image Card Content Gap",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "image_card_min_height",
+      "min": 150,
+      "max": 400,
+      "step": 25,
+      "unit": "px",
+      "label": "Image Card Min Height",
+      "default": 200
+    },
+
+    {
+      "type": "range",
+      "id": "card_content_gap",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "label": "Card Content Gap",
+      "default": 3
+    },
+    {
+      "type": "color",
+      "id": "card_number_color",
+      "label": "Card Number Color",
+      "default": "#00235F"
+    },
+         {
+       "type": "range",
+       "id": "card_number_font_size",
+       "min": 30,
+       "max": 80,
+       "step": 2,
+       "unit": "px",
+       "label": "Card Number Font Size",
+       "default": 48
+     },
+     {
+       "type": "range",
+       "id": "card_number_line_height",
+       "min": 36,
+       "max": 100,
+       "step": 2,
+       "unit": "px",
+       "label": "Card Number Line Height",
+       "default": 58
+     },
+    {
+      "type": "color",
+      "id": "card_label_color",
+      "label": "Card Label Color",
+      "default": "#00235F"
+    },
+         {
+       "type": "range",
+       "id": "card_label_font_size",
+       "min": 16,
+       "max": 32,
+       "step": 1,
+       "unit": "px",
+       "label": "Card Label Font Size",
+       "default": 22
+     },
+     {
+       "type": "range",
+       "id": "card_label_line_height",
+       "min": 20,
+       "max": 40,
+       "step": 2,
+       "unit": "px",
+       "label": "Card Label Line Height",
+       "default": 26
+     }
+  ],
+  "blocks": [
+    {
+      "type": "stat_card",
+      "name": "Statistics Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "stat_icon",
+          "label": "Statistics Icon"
+        },
+        {
+          "type": "text",
+          "id": "stat_number",
+          "label": "Statistics Number",
+          "default": "35M"
+        },
+        {
+          "type": "text",
+          "id": "stat_label",
+          "label": "Statistics Label",
+          "default": "Follows"
+        },
+        {
+          "type": "text",
+          "id": "delta_icon",
+          "label": "Delta Icon",
+          "default": "✦"
+        },
+        {
+          "type": "text",
+          "id": "delta_number",
+          "label": "Delta Number",
+          "default": "45,607"
+        },
+        {
+          "type": "text",
+          "id": "delta_text",
+          "label": "Delta Text",
+          "default": "follows in the past 7 days"
+        }
+      ]
+    },
+    {
+      "type": "image_card",
+      "name": "Image Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "background_image",
+          "label": "Background Image"
+        },
+        {
+          "type": "text",
+          "id": "card_number",
+          "label": "Card Number",
+          "default": "100M"
+        },
+        {
+          "type": "text",
+          "id": "card_label",
+          "label": "Card Label",
+          "default": "visitors"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "SA Free Features",
+      "blocks": [
+        {
+          "type": "stat_card",
+          "settings": {
+            "stat_number": "35M",
+            "stat_label": "Follows",
+            "delta_number": "45,607",
+            "delta_text": "follows in the past 7 days"
+          }
+        },
+        {
+          "type": "stat_card",
+          "settings": {
+            "stat_number": "20M",
+            "stat_label": "Bookmarks",
+            "delta_number": "55,435",
+            "delta_text": "courses bookmarked in the past 7 days"
+          }
+        },
+        {
+          "type": "stat_card",
+          "settings": {
+            "stat_number": "3M",
+            "stat_label": "Lists Created",
+            "delta_number": "11,510",
+            "delta_text": "lists created in the past 7 days"
+          }
+        },
+        {
+          "type": "image_card",
+          "settings": {
+            "card_number": "100M",
+            "card_label": "visitors"
+          }
+        },
+        {
+          "type": "image_card",
+          "settings": {
+            "card_number": "05M",
+            "card_label": "Sign Ups"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

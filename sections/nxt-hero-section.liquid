@@ -1,0 +1,918 @@
+{% style %}
+  .nxt-hero__area {
+    background: {{ section.settings.background_color }};
+    padding-top: {{ section.settings.padding_top | times: 0.6 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.6 | round: 0 }}px;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  @media (min-width: 768px) {
+    .nxt-hero__area {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  .nxt-hero__container {
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .nxt-hero__grid {
+    display: grid;
+    grid-template-columns: calc(56% - 10px) calc(44% - 10px);
+    grid-template-rows: auto auto;
+    gap: 20px;
+  }
+
+  .nxt-hero__hero-section {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+    {% if section.settings.bg_type_hero == 'image' and section.settings.bg_image_hero %}
+      background: {{ section.settings.bg_gradient_hero }}, url('{{ section.settings.bg_image_hero | image_url: width: 800 }}');
+      background-size: cover;
+      background-position: center;
+    {% elsif section.settings.bg_type_hero == 'color' %}
+      background: {{ section.settings.bg_gradient_hero }};
+    {% else %}
+      background: {{ section.settings.bg_gradient_hero }};
+    {% endif %}
+    border-radius: 24px;
+    padding: 68px 92px 68px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .nxt-hero__hero-right-section {
+    grid-column: 2 / 3;
+    grid-row: 1 / 3;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .nxt-hero__hero-image {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    max-height: 459px;
+  }
+
+  .nxt-hero__hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 24px;
+  }
+
+  .nxt-hero__enrollment-badge {
+    position: absolute;
+    bottom: 57px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    border-radius: 110px;
+    padding: 6px;
+    padding-right: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 1px 8px 46px -7px #8b8b8b66;
+    min-width: 362px;
+  }
+
+  .nxt-hero__avatar-group {
+    display: flex;
+    align-items: center;
+  }
+
+  .nxt-hero__avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 2px solid white;
+    margin-left: -15px;
+    overflow: hidden;
+    display: flex;
+  }
+
+  .nxt-hero__avatar img {
+    max-width: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .nxt-hero__avatar:first-child {
+    margin-left: 0;
+  }
+
+  .nxt-hero__enrollment-text {
+    color: #00235f;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    font-family: 'Everyday Sans', sans-serif;
+    letter-spacing: normal;
+  }
+
+  .nxt-hero__featured-section {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+    {% if section.settings.bg_type_featured == 'image' and section.settings.bg_image_featured %}
+      background: {{ section.settings.bg_gradient_featured }}, url('{{ section.settings.bg_image_featured | image_url: width: 800 }}');
+      background-size: cover;
+      background-position: center;
+    {% elsif section.settings.bg_type_featured == 'color' %}
+      background: {{ section.settings.bg_gradient_featured }};
+    {% else %}
+      background: {{ section.settings.bg_gradient_featured }};
+    {% endif %}
+    border-radius: 24px;
+    padding: 50px 80px 49px 48px;
+  }
+
+  .nxt-hero__stats-section {
+    display: flex;
+    gap: 20px;
+  }
+
+  .nxt-hero__stat-card {
+    flex: 1;
+    border-radius: 24px;
+    padding: 38px 35px 48px 35px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .nxt-hero__stat-number {
+    font-family: 'Everyday Sans', sans-serif;
+    font-size: 60px;
+    font-weight: 700;
+    line-height: 120%;
+    letter-spacing: -2%;
+    margin: 0;
+  }
+
+  .nxt-hero__stat-label {
+    font-family: 'Everyday Sans', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 120%;
+    letter-spacing: -2%;
+  }
+
+  .nxt-hero__title {
+    font-size: 50px;
+    font-weight: 700;
+    line-height: 120%;
+    letter-spacing: -2%;
+    color: #00235f;
+    margin: 0;
+    font-family: 'Everyday Sans', sans-serif;
+  }
+
+  .nxt-hero__subtitle {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    letter-spacing: normal;
+    color: #344054;
+    font-family: 'Everyday Sans', sans-serif;
+    margin: 0;
+  }
+
+  .nxt-hero__section-title {
+    font-family: 'Everyday Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 28px;
+    letter-spacing: normal;
+    color: #00235f;
+    margin: 0 0 10px;
+  }
+
+  .nxt-hero__tags-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  .nxt-hero__tag {
+    background: #ffffff99;
+    border: 0.96px solid #ededed;
+    border-radius: 30px;
+    padding: 6px;
+    padding-right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10.16501235961914px);
+  }
+
+  .nxt-hero__tag:hover {
+    background: rgba(255, 255, 255, 0.8);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .nxt-hero__tag-icon {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    overflow: hidden;
+  }
+
+  .nxt-hero__tag-icon img {
+    max-width: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .nxt-hero__tag-text {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    color: #0a2540;
+    letter-spacing: normal;
+    font-family: 'Everyday Sans', sans-serif;
+  }
+
+  .nxt-hero__footer-links {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-right: 12px;
+  }
+
+  .nxt-hero__browse-text {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    color: #344054;
+    margin: 0;
+    font-family: 'Everyday Sans', sans-serif;
+    letter-spacing: normal;
+  }
+
+  .nxt-hero__browse-link {
+    color: #00235f;
+    text-decoration: underline;
+  }
+
+  .nxt-hero__learn-more {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: normal;
+    color: #344054;
+    text-decoration: underline;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    cursor: pointer;
+    font-family: 'Everyday Sans', sans-serif;
+  }
+
+  .nxt-hero__learn-more:hover {
+    color: #001a3f;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 1024px) {
+    .nxt-hero__grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto auto auto;
+      gap: 16px;
+    }
+
+    .nxt-hero__hero-section {
+      grid-column: 1 / 2;
+      grid-row: 1 / 2;
+    }
+
+    .nxt-hero__hero-right-section {
+      grid-column: 1 / 2;
+      grid-row: 2 / 3;
+    }
+
+    .nxt-hero__hero-image {
+      height: 300px;
+    }
+
+    .nxt-hero__featured-section {
+      grid-column: 1 / 2;
+      grid-row: 3 / 4;
+    }
+
+    .nxt-hero__stats-section {
+      gap: 16px;
+    }
+
+    .nxt-hero__stat-card {
+      flex: 1;
+      padding: 24px;
+    }
+
+    .nxt-hero__title {
+      font-size: 40px;
+      line-height: 48px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .nxt-hero__hero-section {
+      padding: 24px;
+      gap: 16px;
+    }
+
+    .nxt-hero__hero-image {
+      height: 250px;
+    }
+
+    .nxt-hero__featured-section {
+      padding: 24px;
+      gap: 20px;
+    }
+
+    .nxt-hero__stats-section {
+      gap: 12px;
+    }
+
+    .nxt-hero__stat-card {
+      padding: 20px;
+    }
+
+    .nxt-hero__title {
+      font-size: 32px;
+      line-height: 40px;
+    }
+
+    .nxt-hero__subtitle {
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .nxt-hero__stat-number {
+      font-size: 48px;
+      line-height: 56px;
+    }
+
+    .nxt-hero__stat-label {
+      font-size: 18px;
+      line-height: 22px;
+    }
+
+    .nxt-hero__tags-grid {
+      gap: 8px;
+    }
+
+    .nxt-hero__tag {
+      padding: 6px 16px;
+    }
+
+    .nxt-hero__tag-text {
+      font-size: 12px;
+      line-height: 16px;
+    }
+
+    .nxt-hero__footer-links {
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .nxt-hero__enrollment-badge {
+      bottom: 16px;
+      min-width: 270px;
+    }
+
+    .nxt-hero__avatar {
+      width: 35px;
+      height: 35px;
+    }
+
+    .nxt-hero__enrollment-text {
+      font-size: 12px;
+      line-height: 16px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .nxt-hero__title {
+      font-size: 28px;
+      line-height: 36px;
+    }
+
+    .nxt-hero__tags-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .nxt-hero__stat-number {
+      font-size: 40px;
+      line-height: 48px;
+    }
+
+    .nxt-hero__stat-label {
+      font-size: 16px;
+      line-height: 20px;
+    }
+  }
+{% endstyle %}
+
+<div class="nxt-hero__area{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+  <div class="nxt-hero__container">
+    <div class="nxt-hero__grid">
+      <!-- Hero Section -->
+      <div class="nxt-hero__hero-section">
+        {% if section.settings.heading != blank %}
+          <h1 class="nxt-hero__title">{{ section.settings.heading }}</h1>
+        {% endif %}
+        {% if section.settings.subheading != blank %}
+          <p class="nxt-hero__subtitle">{{ section.settings.subheading }}</p>
+        {% endif %}
+      </div>
+
+      <!-- Hero Image Section -->
+      <div class="nxt-hero__hero-right-section">
+        {% if section.settings.hero_image %}
+          <div class="nxt-hero__hero-image">
+            <img
+              src="{{ section.settings.hero_image | image_url: width: 800 }}"
+              alt="{{ section.settings.hero_image.alt | default: 'Student learning online' }}"
+              loading="lazy"
+            >
+            {% if section.settings.student_count != blank %}
+              <div class="nxt-hero__enrollment-badge">
+                <div class="nxt-hero__avatar-group">
+                  {% if section.settings.avatar_1 %}
+                    <div class="nxt-hero__avatar">
+                      <img src="{{ section.settings.avatar_1 | image_url: width: 45 }}" alt="Student avatar">
+                    </div>
+                  {% endif %}
+                  {% if section.settings.avatar_2 %}
+                    <div class="nxt-hero__avatar">
+                      <img src="{{ section.settings.avatar_2 | image_url: width: 45 }}" alt="Student avatar">
+                    </div>
+                  {% endif %}
+                  {% if section.settings.avatar_3 %}
+                    <div class="nxt-hero__avatar">
+                      <img src="{{ section.settings.avatar_3 | image_url: width: 45 }}" alt="Student avatar">
+                    </div>
+                  {% endif %}
+                </div>
+                <span class="nxt-hero__enrollment-text">{{ section.settings.student_count }}</span>
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+
+        <!-- Stats Section -->
+        <div class="nxt-hero__stats-section">
+          {% for block in section.blocks %}
+            {% if block.type == 'stat_card' %}
+              <div
+                class="nxt-hero__stat-card"
+                {{ block.shopify_attributes }}
+                style="
+                  {% if block.settings.bg_type == 'image' and block.settings.bg_image %}
+                    background: url('{{ block.settings.bg_image | image_url: width: 400 }}');
+                    background-size: cover;
+                    background-position: center;
+                    background-repeat: no-repeat;
+                  {% else %}
+                    background: {{ block.settings.bg_color | default: '#ffffff' }};
+                  {% endif %}
+                "
+              >
+                {% if block.settings.stat_number != blank %}
+                  <div
+                    class="nxt-hero__stat-number"
+                    style="color: {{ block.settings.text_color | default: '#00235f' }};"
+                  >
+                    {{ block.settings.stat_number }}
+                  </div>
+                {% endif %}
+                {% if block.settings.stat_label != blank %}
+                  <div
+                    class="nxt-hero__stat-label"
+                    style="color: {{ block.settings.text_color | default: '#00235f' }};"
+                  >
+                    {{ block.settings.stat_label }}
+                  </div>
+                {% endif %}
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Featured Section -->
+      <div class="nxt-hero__featured-section">
+        {% if section.settings.featured_title != blank %}
+          <h2 class="nxt-hero__section-title">{{ section.settings.featured_title }}</h2>
+        {% endif %}
+
+        <div class="nxt-hero__tags-grid">
+          {% for block in section.blocks %}
+            {% if block.type == 'featured_list' %}
+              <div class="nxt-hero__tag" {{ block.shopify_attributes }}>
+                {% if block.settings.list_icon %}
+                  <div class="nxt-hero__tag-icon">
+                    <img
+                      src="{{ block.settings.list_icon | image_url: width: 24 }}"
+                      alt="{{ block.settings.list_title | default: 'Feature icon' }}"
+                    >
+                  </div>
+                {% endif %}
+                {% if block.settings.list_title != blank %}
+                  <span class="nxt-hero__tag-text">{{ block.settings.list_title }}</span>
+                {% endif %}
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+
+        <div class="nxt-hero__footer-links">
+          {% if section.settings.featured_description != blank %}
+            <div class="nxt-hero__browse-text">
+              {{ section.settings.featured_description }}
+            </div>
+          {% endif %}
+          {% if section.settings.featured_button_text != blank and section.settings.featured_link != blank %}
+            <a href="{{ section.settings.featured_link }}" class="nxt-hero__learn-more">
+              {{ section.settings.featured_button_text }}
+              {% if section.settings.featured_button_svg != blank %}
+                {{ section.settings.featured_button_svg }}
+              {% else %}
+                <svg
+                  width="16"
+                  height="17"
+                  viewBox="0 0 16 17"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <g clip-path="url(#clip0_94_5460)">
+                      <path
+                          d="M7.99999 1.1283C3.87199 1.1283 0.533325 4.46696 0.533325 8.59496C0.533325 12.723 3.87199 16.0616 7.99999 16.0616C12.128 16.0616 15.4667 12.723 15.4667 8.59496C15.4667 4.46696 12.128 1.1283 7.99999 1.1283ZM8.53333 12.2856C8.37333 12.4456 8.14933 12.5203 7.87199 12.5203C7.58399 12.5203 7.34933 12.4456 7.19999 12.2856C7.03999 12.1363 6.96533 11.9123 6.96533 11.635C6.96533 11.347 7.03999 11.123 7.19999 10.9736C7.35999 10.8243 7.58399 10.7496 7.88266 10.7496C8.17066 10.7496 8.39466 10.8243 8.55466 10.9736C8.71466 11.123 8.78933 11.347 8.78933 11.635C8.76799 11.9123 8.69333 12.1363 8.53333 12.2856ZM10.2507 7.53896C10.08 7.8163 9.74933 8.12563 9.25866 8.47763C8.92799 8.72296 8.71466 8.91496 8.62933 9.04296C8.54399 9.17096 8.50133 9.34163 8.50133 9.5443V9.85363H7.11466V9.46963C7.11466 9.13896 7.18933 8.85096 7.32799 8.59496C7.46666 8.34963 7.73333 8.08296 8.10666 7.80563C8.46933 7.54963 8.71466 7.3363 8.83199 7.16563C8.94933 7.00563 9.00266 6.8243 9.00266 6.62163C9.00266 6.39763 8.91733 6.22696 8.75733 6.10963C8.58666 5.9923 8.36266 5.9283 8.06399 5.9283C7.54133 5.9283 6.95466 6.09896 6.28266 6.4403L5.71733 5.29896C6.49599 4.86163 7.31733 4.6483 8.18133 4.6483C8.89599 4.6483 9.46133 4.81896 9.88799 5.1603C10.3147 5.50163 10.5173 5.9603 10.5173 6.5363C10.5067 6.93096 10.4213 7.26163 10.2507 7.53896Z"
+                          fill="#06213D" />
+                  </g>
+                  <defs>
+                      <clipPath id="clip0_94_5460">
+                          <rect width="16" height="16" fill="white" transform="translate(0 0.594971)" />
+                      </clipPath>
+                  </defs>
+                </svg>
+              {% endif %}
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Certificate Section",
+  "tag": "section",
+  "class": "nxt-certificate__area",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero Section Settings"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Main Heading",
+      "default": "Lets Find the best courses, wherever they exist."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Discover thousands of free online courses from top universities and companies around the world. Learn something new today."
+    },
+    {
+      "type": "select",
+      "id": "bg_type_hero",
+      "label": "Background Type",
+      "options": [
+        { "value": "color", "label": "Color" },
+        { "value": "image", "label": "Image" }
+      ],
+      "default": "image",
+      "info": "Select the background type"
+    },
+    {
+      "type": "color_background",
+      "id": "bg_gradient_hero",
+      "label": "Background Gradient",
+      "default": "linear-gradient(180deg, rgba(138, 176, 242, 0.2) 0%, rgba(176, 202, 246, 0.2) 57.69%, rgba(84, 140, 236, 0.16) 100%)"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_hero",
+      "label": "Background Image"
+    },
+    {
+      "type": "header",
+      "content": "Student Section Content"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero Image"
+    },
+    {
+      "type": "text",
+      "id": "student_count",
+      "label": "Student Count",
+      "default": "17K+ Student already Enroll"
+    },
+    {
+      "type": "image_picker",
+      "id": "avatar_1",
+      "label": "Student Avatar 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "avatar_2",
+      "label": "Student Avatar 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "avatar_3",
+      "label": "Student Avatar 3"
+    },
+    {
+      "type": "header",
+      "content": "Featured Content"
+    },
+    {
+      "type": "text",
+      "id": "featured_title",
+      "label": "Featured Title",
+      "default": "Featured"
+    },
+    {
+      "type": "richtext",
+      "id": "featured_description",
+      "label": "Featured Description",
+      "default": "<p>Or browse by <a>subject</a> or <a>university</a></p>"
+    },
+    {
+      "type": "text",
+      "id": "featured_button_text",
+      "label": "Featured Button Text",
+      "default": "Learn more"
+    },
+    {
+      "type": "url",
+      "id": "featured_link",
+      "label": "Featured Button Link",
+      "default": "\/collections\/all"
+    },
+    {
+      "type": "textarea",
+      "id": "featured_button_svg",
+      "label": "Featured Button SVG",
+      "default": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M14.21 8.23047H0.5\" stroke=\"#383A3D\"/><path d=\"M7.34961 1.36914C8.88961 4.04914 14.2096 8.22914 14.2096 8.22914C14.2096 8.22914 8.88961 12.4091 7.34961 15.0891\" stroke=\"#383A3D\"/></svg>",
+      "info": "Enter the SVG code for the button. If left empty, a default icon will be used."
+    },
+    {
+      "type": "select",
+      "id": "bg_type_featured",
+      "label": "Background Type",
+      "options": [
+        { "value": "color", "label": "Color" },
+        { "value": "image", "label": "Image" }
+      ],
+      "default": "image",
+      "info": "Select the background type"
+    },
+    {
+      "type": "color_background",
+      "id": "bg_gradient_featured",
+      "label": "Background Gradient",
+      "default": "linear-gradient(180deg, rgba(138, 176, 242, 0.2) 0%, rgba(176, 202, 246, 0.2) 57.69%, rgba(84, 140, 236, 0.16) 100%)"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_featured",
+      "label": "Background Image"
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 21
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 21
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "featured_list",
+      "name": "Featured List",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "list_icon",
+          "label": "Icon",
+          "info": "Recommended size: 24x24px"
+        },
+        {
+          "type": "text",
+          "id": "list_title",
+          "label": "Title",
+          "default": "Free AI-powered Learning"
+        }
+      ]
+    },
+    {
+      "type": "stat_card",
+      "name": "Stat Card",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Stat Card Settings"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Color",
+          "default": "#00235F"
+        },
+        {
+          "type": "text",
+          "id": "stat_number",
+          "label": "Stat Number",
+          "default": "100M"
+        },
+        {
+          "type": "text",
+          "id": "stat_label",
+          "label": "Stat Label",
+          "default": "visitors"
+        },
+        {
+          "type": "select",
+          "id": "bg_type",
+          "label": "Background Type",
+          "options": [
+            { "value": "color", "label": "Color" },
+            { "value": "image", "label": "Image" }
+          ],
+          "default": "image",
+          "info": "Select the background type"
+        },
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "Background Color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "image_picker",
+          "id": "bg_image",
+          "label": "Background Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Section",
+      "category": "Hero",
+      "settings": {
+        "heading": "Lets Find the best courses, wherever they exist.",
+        "subheading": "Discover thousands of free online courses from top universities and companies around the world. Learn something new today.",
+        "bg_type_hero": "color",
+        "bg_gradient_hero": "linear-gradient(180deg, rgba(138, 176, 242, 0.2) 0%, rgba(176, 202, 246, 0.2) 57.69%, rgba(84, 140, 236, 0.16) 100%)",
+        "student_count": "17K+ Student already Enroll",
+        "featured_title": "Featured",
+        "featured_description": "<p>Or browse by <a href=\"#\">subject</a> or <a href=\"#\">university</a></p>",
+        "featured_button_text": "Learn more",
+        "featured_link": "/collections/all",
+        "bg_type_featured": "color",
+        "bg_gradient_featured": "linear-gradient(180deg, rgba(138, 176, 242, 0.2) 0%, rgba(176, 202, 246, 0.2) 57.69%, rgba(84, 140, 236, 0.16) 100%)",
+        "padding_top": 21,
+        "padding_bottom": 21,
+        "background_color": "#ffffff"
+      },
+      "blocks": [
+        {
+          "type": "stat_card",
+          "settings": {
+            "text_color": "#00235F",
+            "stat_number": "100M",
+            "stat_label": "visitors",
+            "bg_type": "color",
+            "bg_color": "#ffffff"
+          }
+        },
+        {
+          "type": "stat_card",
+          "settings": {
+            "text_color": "#00235F",
+            "stat_number": "05M",
+            "stat_label": "Sign Ups",
+            "bg_type": "color",
+            "bg_color": "#ffffff"
+          }
+        },
+        {
+          "type": "featured_list",
+          "settings": {
+            "list_title": "Free AI-powered Learning"
+          }
+        },
+        {
+          "type": "featured_list",
+          "settings": {
+            "list_title": "Free Certificates"
+          }
+        },
+        {
+          "type": "featured_list",
+          "settings": {
+            "list_title": "Amazon"
+          }
+        },
+        {
+          "type": "featured_list",
+          "settings": {
+            "list_title": "Stanford"
+          }
+        },
+        {
+          "type": "featured_list",
+          "settings": {
+            "list_title": "Business"
+          }
+        },
+        {
+          "type": "featured_list",
+          "settings": {
+            "list_title": "Free SEO Certificates"
+          }
+        },
+        {
+          "type": "featured_list",
+          "settings": {
+            "list_title": "Computer Science"
+          }
+        },
+        {
+          "type": "featured_list",
+          "settings": {
+            "list_title": "Tech Career Training"
+          }
+        },
+        {
+          "type": "featured_list",
+          "settings": {
+            "list_title": "Google"
+          }
+        },
+        {
+          "type": "featured_list",
+          "settings": {
+            "list_title": "Personal Development"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

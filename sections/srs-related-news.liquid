@@ -1,0 +1,367 @@
+{% comment %}
+  SRS Related News Section
+  Uses metaobjects to display related articles dynamically
+  Only displays on product pages
+{% endcomment %}
+
+{%- liquid
+  assign section_id = 'srs-related-news-' | append: section.id
+  assign max_articles = section.settings.max_articles
+  assign section_title = section.settings.section_title
+  assign show_category = section.settings.show_category
+  assign show_date = section.settings.show_date
+  assign show_description = section.settings.show_description
+  assign show_read_more = section.settings.show_read_more
+  assign grid_columns_desktop = section.settings.grid_columns_desktop
+  assign grid_columns_tablet = section.settings.grid_columns_tablet
+  assign grid_columns_mobile = section.settings.grid_columns_mobile
+  
+  
+  
+    assign related_articles = product.metafields.custom.related_articles.value
+  
+-%}
+
+
+  <style>
+      .srs-related-news *{
+          margin: 0;
+          padding: 0;
+          letter-spacing: normal;
+          line-height: normal;
+      }
+      .srs-related-news {
+          font-family: 'Everyday Sans', sans-serif;
+          padding: 80px 0;
+          background-color: #ffffff;
+      }
+      .srs-related-news .srs-container {
+          max-width: 1400px;
+          margin: 0 auto;
+          padding: 0 20px;
+      }
+      .srs-related-news .srs-section-title{
+          font-family: 'Everyday Sans';
+          font-style: normal;
+          font-weight: 700;
+          font-size: 36px;
+          line-height: 44px;
+          letter-spacing: -0.02em;
+          color: #101828;
+          text-align: {{ section.settings.title_alignment }};
+      }
+      .srs-related-news .srs-related-news-wrapper{
+          display: grid;
+          grid-template-columns: repeat({{ grid_columns_desktop }}, 1fr);
+          gap: 20px;
+          margin-top: 50px;
+      }
+      .srs-related-news .srs-slide {
+          background: #FEFEFE;
+          border-radius: 8px;
+          display: flex;
+          flex-direction: column;
+          text-decoration: none;
+          transition: transform 0.3s ease;
+      }
+
+      .srs-related-news .srs-slide:hover {
+          transform: translateY(-2px);
+      }
+
+      .srs-related-news .srs-slide img {
+          width: 100%;
+          height: 217px;
+          border-radius: 8px;
+          object-fit: cover;
+      }
+
+      .srs-related-news .srs-slide-content {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          padding: 16px 10px 10px;
+          align-items: start;
+      }
+
+      .srs-related-news .srs-slide-meta {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+      }
+
+      .srs-related-news .srs-slide-category {
+          padding: 4px 12px;
+          background: rgba(0, 59, 160, 0.10);
+          border-radius: 24px;
+          color: #00235F;
+          font-size: 14px;
+          font-weight: 500;
+          line-height: 20px;
+      }
+
+      .srs-related-news .srs-slide-date {
+          color: #667085;
+          font-size: 14px;
+          font-weight: 400;
+          line-height: 20px;
+      }
+
+      .srs-related-news .srs-slide-title {
+          color: #191919;
+          font-size: 18px;
+          font-weight: 500;
+          line-height: 28px;
+      }
+
+      .srs-related-news .srs-slide-description {
+          color: #667085;
+          font-size: 14px;
+          font-weight: 400;
+          line-height: 20px;
+          margin-top: 4px;
+      }
+
+      .srs-related-news .srs-read-more-btn {
+          padding: 6px 16px;
+          background: #FFFDFF;
+          border: 1.13px solid #191919;
+          border-radius: 43px;
+          color: #191919;
+          font-size: 14px;
+          font-weight: 500;
+          line-height: 20px;
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          text-decoration: none;
+          transition: all 0.3s ease;
+          margin-top: 10px;
+      }
+
+      .srs-related-news .srs-read-more-btn:hover {
+          background: #191919;
+          color: #FFFDFF;
+      }
+
+      .srs-related-news .srs-arrow-icon {
+          width: 10.90px;
+          height: 10.32px;
+          border: 1.72px solid currentColor;
+          transform: rotate(-180deg);
+      }
+
+      @media (max-width: 1024px){
+          .srs-related-news .srs-related-news-wrapper{
+              grid-template-columns: repeat({{ grid_columns_tablet }}, 1fr);
+          }
+      }
+      @media (max-width: 768px){
+          .srs-related-news .srs-related-news-wrapper{
+              grid-template-columns: repeat({{ grid_columns_mobile }}, 1fr);
+          }
+          .srs-related-news .srs-section-title {
+              font-size: 28px;
+              line-height: 36px;
+          }
+      }
+  </style>
+
+  <section class="srs-related-news" id="{{ section_id }}">
+      <div class="srs-container">
+          {%- if section_title != blank -%}
+              <h2 class="srs-section-title">{{ section_title }}</h2>
+          {%- endif -%}
+          
+              <div class="srs-related-news-wrapper">
+                  {%- for article in related_articles limit: max_articles -%}
+                      
+                          <a href="{{ article.article_url }}" class="srs-slide">
+                              {%- if article.article_image != blank -%}
+                                  <img src="{{ article.article_image | image_url: width: 400, height: 217, crop: 'center' }}" 
+                                       alt="{{ article.title | default: 'Related Article' }}"
+                                       loading="lazy">
+                              {%- endif -%}
+                              
+                              <div class="srs-slide-content">
+                                  <div class="srs-slide-meta">
+                                      {%- if show_category and article.category != blank -%}
+                                          <span class="srs-slide-category">{{ article.category }}</span>
+                                      {%- endif -%}
+                                      
+                                      {%- if show_date and article.date != blank -%}
+                                          <time class="srs-slide-date">{{ article.date }}</time>
+                                      {%- endif -%}
+                                  </div>
+                                  
+                                  {%- if article.title != blank -%}
+                                      <h3 class="srs-slide-title">{{ article.title }}</h3>
+                                  {%- endif -%}
+                                  
+                                  {%- if show_description and article.description != blank -%}
+                                      <p class="srs-slide-description">{{ article.description | truncate: 100 }}</p>
+                                  {%- endif -%}
+                                  
+                                  {%- if show_read_more -%}
+                                      <span class="srs-read-more-btn">
+                                          {{ section.settings.read_more_text | default: 'Read More' }}
+                                          <svg width="13" height="14" viewBox="0 0 13 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                              <path d="M1.00002 6.99991L11.8959 6.99991M11.8959 6.99991L6.73471 12.1611M11.8959 6.99991L6.73471 1.83868" stroke="#191919" stroke-width="1.72041" stroke-linecap="round" stroke-linejoin="round"></path>
+                                          </svg>
+                                      </span>
+                                  {%- endif -%}
+                              </div>
+                          </a>
+                      
+                  {%- endfor -%}
+              </div>
+          
+      </div>
+  </section>
+
+
+{% schema %}
+{
+  "name": "SRS Related News",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content Settings"
+    },
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "Related News",
+      "info": "Leave blank to hide the title"
+    },
+    {
+      "type": "select",
+      "id": "title_alignment",
+      "label": "Title Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Product Metafield Configuration"
+    },
+    {
+      "type": "paragraph",
+      "content": "This section automatically displays related articles from the product's 'Related Articles' metafield. Make sure you have created a metafield with handle 'related_articles' and type 'metaobject' on your products."
+    },
+    {
+      "type": "header",
+      "content": "Display Settings"
+    },
+    {
+      "type": "range",
+      "id": "max_articles",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "label": "Maximum Articles to Show",
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "show_category",
+      "label": "Show Category",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "Show Date",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show Description",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_read_more",
+      "label": "Show Read More Button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "read_more_text",
+      "label": "Read More Button Text",
+      "default": "Read More"
+    },
+    {
+      "type": "header",
+      "content": "Grid Layout"
+    },
+    {
+      "type": "range",
+      "id": "grid_columns_desktop",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "label": "Desktop Columns",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "grid_columns_tablet",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "label": "Tablet Columns",
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "grid_columns_mobile",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "label": "Mobile Columns",
+      "default": 1
+    },
+    {
+      "type": "header",
+      "content": "Empty State"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_empty_state",
+      "label": "Show Empty State Message",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "empty_state_text",
+      "label": "Empty State Message",
+      "default": "No related articles found."
+    }
+  ],
+  "presets": [
+    {
+      "name": "SA Related News",
+      "category": "Custom Sections"
+    }
+  ],
+  "templates": ["product"]
+}
+{% endschema %}

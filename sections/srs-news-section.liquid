@@ -1,0 +1,553 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<style>
+    .srs-news-section {
+        font-family: 'Everyday Sans', sans-serif;
+        padding: {{ section.settings.section_padding }}px 0;
+        background-color: #ffffff;
+    }
+    .srs-news-section *{
+        margin: 0;
+        padding: 0;
+        letter-spacing: normal;
+        line-height: normal;
+    }
+    .srs-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .srs-section-title {
+        color: #101828;
+        font-size: 36px;
+        font-weight: 700;
+        line-height: 44px;
+        margin-bottom: 50px;
+        padding-left: 51px;
+    }
+
+    .srs-content-wrapper {
+        display: flex;
+        align-items: flex-start;
+        gap: 40px;
+        padding-left: 51px;
+    }
+
+    .srs-left-side {
+        max-width: 462px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .srs-right-side {
+        flex: 1;
+        max-width: calc(100% - 502px);
+    }
+
+    /* Left side card styles */
+    .srs-left-card {
+        background: #FEFEFE;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        text-decoration: none;
+        transition: transform 0.3s ease;
+    }
+
+    .srs-left-card:hover {
+        transform: translateY(-2px);
+    }
+
+    .srs-left-card img {
+        width: 167px;
+        height: 136px;
+        border-radius: 8px;
+        object-fit: cover;
+    }
+
+    .srs-left-card-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .srs-card-meta {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .srs-category-tag {
+        padding: 4px 12px;
+        background: rgba(0, 59, 160, 0.10);
+        border-radius: 24px;
+        color: #00235F;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 20px;
+    }
+
+    .srs-date {
+        color: #667085;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 18px;
+    }
+
+    .srs-card-title {
+        color: #191919;
+        font-size: 18px;
+        font-weight: 500;
+        line-height: 28px;
+    }
+
+    /* Right side slider styles */
+    .srs-slider-container {
+        position: relative;
+    }
+
+    .srs-slider-wrapper {
+        overflow: hidden;
+    }
+
+    .srs-slide {
+        background: #FEFEFE;
+        border-radius: 8px;
+        display: flex;
+        flex-direction: column;
+        text-decoration: none;
+        transition: transform 0.3s ease;
+    }
+
+    .srs-slide:hover {
+        transform: translateY(-2px);
+    }
+
+    .srs-slide img {
+        width: 100%;
+        height: 217px;
+        border-radius: 8px;
+        object-fit: cover;
+    }
+
+    .srs-slide-content {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        padding: 16px 10px 10px;
+        align-items: start;
+    }
+
+    .srs-slide-meta {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .srs-slide-category {
+        padding: 4px 12px;
+        background: rgba(0, 59, 160, 0.10);
+        border-radius: 24px;
+        color: #00235F;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 20px;
+    }
+
+    .srs-slide-date {
+        color: #667085;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 20px;
+    }
+
+    .srs-slide-title {
+        color: #191919;
+        font-size: 18px;
+        font-weight: 500;
+        line-height: 28px;
+    }
+
+    .srs-slide-description {
+        color: #667085;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 20px;
+    }
+
+    .srs-read-more-btn {
+        padding: 6px 16px;
+        background: #FFFDFF;
+        border: 1.13px solid #191919;
+        border-radius: 43px;
+        color: #191919;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 20px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .srs-read-more-btn:hover {
+        background: #191919;
+        color: #FFFDFF;
+    }
+
+    .srs-arrow-icon {
+        width: 10.90px;
+        height: 10.32px;
+        border: 1.72px solid currentColor;
+        transform: rotate(-180deg);
+    }
+
+    /* Swiper navigation arrows */
+    .srs-swiper-button-next,
+    .srs-swiper-button-prev {
+        transition: all 0.3s ease;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 10;
+        cursor: pointer;
+    }
+    .srs-swiper-button-next.swiper-button-disabled,
+    .srs-swiper-button-prev.swiper-button-disabled {
+        display: none;
+    }
+
+    .srs-swiper-button-prev {
+        left: -20px;
+    }
+
+    .srs-swiper-button-next {
+        right: -20px;
+    }
+
+    .srs-swiper-button-next::after,
+    .srs-swiper-button-prev::after {
+        font-size: 16px;
+        font-weight: bold;
+    }
+    .srs-content-wrapper{
+position: relative;
+}
+.srs-content-wrapper::after {
+content: "";
+background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, #FFFFFF 100%);
+width: 100px;
+height: 100%;
+position: absolute;
+right: 0;
+z-index: 9;
+}
+
+    /* Responsive design */
+    @media (max-width: 1300px) {
+        .srs-content-wrapper {
+            gap: 30px;
+        }
+
+        .srs-left-side {
+            max-width: 400px;
+        }
+
+        .srs-right-side {
+            max-width: calc(100% - 430px);
+        }
+
+        .srs-section-title {
+            font-size: 32px;
+            line-height: 40px;
+        }
+    }
+
+    @media (max-width: 1024px) {
+        .srs-content-wrapper {
+            flex-direction: column;
+            gap: 40px;
+            padding-left: 30px;
+        }
+
+        .srs-left-side {
+            max-width: 100%;
+        }
+
+        .srs-right-side {
+            max-width: 100%;
+        }
+
+        .srs-section-title {
+            padding-left: 30px;
+        }
+
+        .srs-swiper-button-next,
+        .srs-swiper-button-prev {
+            display: none;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .srs-news-section {
+            padding: 80px 0;
+        }
+
+        .srs-container {
+            padding: 0 15px;
+        }
+
+        .srs-section-title {
+            font-size: 28px;
+            line-height: 36px;
+            padding-left: 15px;
+            margin-bottom: 30px;
+        }
+
+        .srs-content-wrapper {
+            padding-left: 15px;
+            gap: 30px;
+        }
+
+        .srs-left-side {
+            display: none;
+        }
+
+        .srs-right-side {
+            max-width: 100%;
+        }
+
+        .srs-slide {
+            padding: 12px;
+        }
+
+        .srs-slide img {
+            height: 180px;
+        }
+
+        .srs-slide-title {
+            font-size: 16px;
+            line-height: 24px;
+        }
+
+        .srs-slide-description {
+            font-size: 13px;
+            line-height: 18px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .srs-news-section {
+            padding: 60px 0;
+        }
+
+        .srs-section-title {
+            font-size: 24px;
+            line-height: 32px;
+            padding-left: 10px;
+        }
+
+        .srs-content-wrapper {
+            padding-left: 10px;
+        }
+
+        .srs-slide {
+            padding: 10px;
+        }
+
+        .srs-slide img {
+            height: 160px;
+        }
+
+        .srs-slide-title {
+            font-size: 15px;
+            line-height: 22px;
+        }
+
+        .srs-slide-meta {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .srs-read-more-btn {
+            font-size: 13px;
+            padding: 5px 12px;
+        }
+    }
+</style>
+
+{% assign blog_handle = section.settings.blog_handle | default: 'news' %}
+{% assign blog = blogs[blog_handle] %}
+{% assign posts = blog.articles | limit: section.settings.posts_limit %}
+
+<section class="srs-news-section">
+    <div class="srs-container">
+        <h1 class="srs-section-title">{{ section.settings.section_title | default: 'Get the latest news and analysis in online education.' }}</h1>
+        <div class="srs-content-wrapper">
+            <div class="srs-left-side">
+                {% for article in posts limit: 3 %}
+                    <a href="{{ article.url }}" class="srs-left-card">
+                        {% if article.image %}
+                            <img src="{{ article.image | img_url: '167x136', crop: 'center' }}" alt="{{ article.title | escape }}" />
+                        {% else %}
+                            <img src="https://placehold.co/167x136" alt="{{ article.title | escape }}" />
+                        {% endif %}
+                        <div class="srs-left-card-content">
+                            <div class="srs-card-meta">
+                                {% if article.tags.size > 0 %}
+                                    <span class="srs-category-tag">{{ article.tags.first }}</span>
+                                {% endif %}
+                                <time class="srs-date">{{ article.published_at | date: '%b %d, %Y' }}</time>
+                            </div>
+                            <h3 class="srs-card-title">{{ article.title }}</h3>
+                        </div>
+                    </a>
+                {% endfor %}
+            </div>
+
+            <div class="srs-right-side">
+                <div class="srs-slider-container">
+                    <div class="srs-slider-wrapper swiper">
+                        <div class="swiper-wrapper">
+                            {% for article in posts limit: section.settings.slider_posts_limit %}
+                                <div class="swiper-slide">
+                                    <a href="{{ article.url }}" class="srs-slide">
+                                        {% if article.image %}
+                                            <img src="{{ article.image | img_url: '268x217', crop: 'center' }}" alt="{{ article.title | escape }}" />
+                                        {% else %}
+                                            <img src="https://placehold.co/268x217" alt="{{ article.title | escape }}" />
+                                        {% endif %}
+                                        <div class="srs-slide-content">
+                                            <div class="srs-slide-meta">
+                                                {% if article.tags.size > 0 %}
+                                                    <span class="srs-slide-category">{{ article.tags.first }}</span>
+                                                {% endif %}
+                                                <time class="srs-slide-date">{{ article.published_at | date: '%b %d, %Y' }}</time>
+                                            </div>
+                                            <h3 class="srs-slide-title">{{ article.title }}</h3>
+                                            <p class="srs-slide-description">{{ article.excerpt_or_content | strip_html | truncate: 100 }}</p>
+                                            <span class="srs-read-more-btn">
+                                                Read More
+                                                <svg width="13" height="14" viewBox="0 0 13 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M1.00002 6.99991L11.8959 6.99991M11.8959 6.99991L6.73471 12.1611M11.8959 6.99991L6.73471 1.83868" stroke="#191919" stroke-width="1.72041" stroke-linecap="round" stroke-linejoin="round"/>
+                                                </svg>
+                                            </span>
+                                        </div>
+                                    </a>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="srs-swiper-button-prev">
+                        <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M30 59.25C13.8457 59.25 0.750001 46.1543 0.750003 30C0.750004 13.8457 13.8457 0.749996 30 0.749997C46.1543 0.749999 59.25 13.8457 59.25 30C59.25 46.1543 46.1543 59.25 30 59.25Z" fill="white"/>
+                            <path d="M30 59.25C13.8457 59.25 0.750001 46.1543 0.750003 30C0.750004 13.8457 13.8457 0.749996 30 0.749997C46.1543 0.749999 59.25 13.8457 59.25 30C59.25 46.1543 46.1543 59.25 30 59.25Z" stroke="#191919" stroke-width="1.5"/>
+                            <path d="M34.5 21L25.5 30L34.5 39" stroke="#191919" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="srs-swiper-button-next">
+                        <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M30 0.75C46.1543 0.75 59.25 13.8457 59.25 30C59.25 46.1543 46.1543 59.25 30 59.25C13.8457 59.25 0.75 46.1543 0.75 30C0.75 13.8457 13.8457 0.75 30 0.75Z" fill="white"/>
+                            <path d="M30 0.75C46.1543 0.75 59.25 13.8457 59.25 30C59.25 46.1543 46.1543 59.25 30 59.25C13.8457 59.25 0.75 46.1543 0.75 30C0.75 13.8457 13.8457 0.75 30 0.75Z" stroke="#191919" stroke-width="1.5"/>
+                            <path d="M25.5 39L34.5 30L25.5 21" stroke="#191919" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+    const swiper = new Swiper('.srs-slider-wrapper', {
+        slidesPerView: 3,
+        spaceBetween: 20,
+        navigation: {
+            nextEl: '.srs-swiper-button-next',
+            prevEl: '.srs-swiper-button-prev',
+        },
+        breakpoints: {
+            320: {
+                slidesPerView: 1,
+                spaceBetween: 10
+            },
+            480: {
+                slidesPerView: 1,
+                spaceBetween: 12
+            },
+            768: {
+                slidesPerView: 2,
+                spaceBetween: 15
+            },
+            1024: {
+                slidesPerView: 2,
+                spaceBetween: 20
+            },
+            1300: {
+                slidesPerView: 3,
+                spaceBetween: 20
+            }
+        }
+    });
+</script>
+
+{% schema %}
+{
+  "name": "SA News Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "Get the latest news and analysis in online education."
+    },
+    {
+      "type": "range",
+      "id": "section_padding",
+      "label": "Section Padding",
+      "min": 40,
+      "max": 200,
+      "step": 10,
+      "default": 120,
+      "unit": "px"
+    },
+    {
+      "type": "blog",
+      "id": "blog_handle",
+      "label": "Blog",
+      "info": "Select the blog to display articles from"
+    },
+    {
+      "type": "range",
+      "id": "posts_limit",
+      "label": "Total Posts Limit",
+      "min": 3,
+      "max": 20,
+      "step": 1,
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "slider_posts_limit",
+      "label": "Slider Posts Limit",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "default": 5
+    }
+  ],
+  "presets": [
+    {
+      "name": "SA News Section",
+      "category": "Content"
+    }
+  ]
+}
+{% endschema %}

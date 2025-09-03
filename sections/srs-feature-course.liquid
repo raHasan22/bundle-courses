@@ -1,0 +1,165 @@
+<style>
+        .srs-feature-course-section {
+            padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px 0;
+        }
+        .srs-feature-course-section a{
+            text-decoration: none;
+        }
+        
+        .srs-feature-course-section   .srs-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .srs-feature-course-section   .courses-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .srs-feature-course-section   .course-card {
+            background: linear-gradient(180deg, rgba(138, 176, 242, 0.20) 0%, rgba(176, 202, 246, 0.20) 58%, rgba(84, 140, 236, 0.16) 100%);
+            border-radius: 24px;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .srs-feature-course-section   .course-card h3 {
+            color: #00235F;
+            font-size: 20px;
+            font-family: Everyday Sans, sans-serif;
+            font-weight: 700;
+            line-height: 24px;
+            margin: 0 0 11px 0;
+        }
+        
+        .srs-feature-course-section   .course-card p {
+            color: #00235F;
+            font-size: 20px;
+            font-family: Everyday Sans, sans-serif;
+            font-weight: 700;
+            line-height: 24px;
+            margin: 0;
+        }
+        @media (max-width: 1024px) {
+            .srs-feature-course-section   .courses-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .srs-feature-course-section   .courses-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .srs-feature-course-section   .course-card {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+
+    <section class="srs-feature-course-section">
+        <div class="srs-container">
+            <div class="courses-grid">
+                {% for block in section.blocks %}
+                    <a href="{{ block.settings.course_link }}" class="course-card">
+                        <h3>{{ block.settings.course_title }}</h3>
+                        <p>{{ block.settings.course_subtitle }}</p>
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+{% schema %}
+{
+  "name": "Feature Course Section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 20,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 120
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 20,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 120
+    }
+  ],
+  "blocks": [
+    {
+      "type": "course",
+      "name": "Course Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "course_title",
+          "label": "Course Title",
+          "default": "Deep Learning Courses"
+        },
+        {
+          "type": "text",
+          "id": "course_subtitle",
+          "label": "Course Subtitle",
+          "default": "Neural Networks Courses"
+        },
+        {
+          "type": "url",
+          "id": "course_link",
+          "label": "Course Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "SA Feature Course Section",
+      "blocks": [
+        {
+          "type": "course",
+          "settings": {
+            "course_title": "Deep Learning Courses",
+            "course_subtitle": "Neural Networks Courses"
+          }
+        },
+        {
+          "type": "course",
+          "settings": {
+            "course_title": "Machine Learning Courses",
+            "course_subtitle": "Python Courses"
+          }
+        },
+        {
+          "type": "course",
+          "settings": {
+            "course_title": "Data Science Courses",
+            "course_subtitle": "Computer Vision Courses"
+          }
+        },
+        {
+          "type": "course",
+          "settings": {
+            "course_title": "TensorFlow Courses",
+            "course_subtitle": "Natural Language Processing (NLP) Courses"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

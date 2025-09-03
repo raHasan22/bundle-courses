@@ -1,0 +1,1077 @@
+<style>
+    .srs-header    * {
+        margin: 0;
+        padding: 0;
+        letter-spacing: normal;
+        line-height: normal;
+    }
+
+    .srs-header {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        width: 100%;
+        margin: 0 auto;
+        line-height: 1.6;
+        --header-bg: {{ section.settings.header_background }};
+        --category-bg: {{ section.settings.category_background }};
+        --accent-color: {{ section.settings.accent_color }};
+    }
+
+    /* Top Navigation Bar */
+    .top-nav {
+        background: var(--header-bg);
+        padding: 1rem 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: white;
+        text-decoration: none;
+    }
+
+    .logo-icon {
+        width: 40px;
+        height: 40px;
+        background: var(--accent-color);
+        border-radius: 4px;
+        position: relative;
+        transform: rotate(45deg);
+    }
+
+    .logo-image {
+        width: 120px;
+        height: auto;
+        max-height: 50px;
+        object-fit: contain;
+    }
+
+    .logo-icon::before {
+        content: '';
+        position: absolute;
+        width: 30px;
+        height: 30px;
+        background: var(--accent-color);
+        border-radius: 4px;
+        top: -5px;
+        left: -5px;
+        transform: rotate(-45deg);
+    }
+
+    .logo-text {
+        display: flex;
+        flex-direction: column;
+        font-weight: bold;
+        font-size: 1.2rem;
+    }
+
+    .logo-text span:first-child {
+        line-height: 1;
+    }
+
+    .logo-text span:last-child {
+        line-height: 1;
+    }
+
+    .search-container {
+        max-width: 500px;
+        width: 100%;
+        position: relative;
+    }
+
+    .search-bar {
+        width: 100%;
+        padding: 16px 24px;
+        border: none;
+        border-radius: 25px;
+        font-size: 0.9rem;
+        outline: none;
+    }
+
+    .search-button {
+        position: absolute;
+        right: 5px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: var(--header-bg);
+        border: none;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+
+    .search-icon {
+        width: 16px;
+        height: 16px;
+        border: 2px solid white;
+        border-radius: 50%;
+        position: relative;
+    }
+
+    .search-icon::after {
+        content: '';
+        position: absolute;
+        width: 8px;
+        height: 2px;
+        background: white;
+        bottom: -6px;
+        right: -6px;
+        transform: rotate(45deg);
+    }
+
+    .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .nav-link {
+        color: white;
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: opacity 0.3s;
+    }
+
+    .nav-link:hover {
+        opacity: 0.8;
+    }
+
+    .user-actions {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .login-btn, .account-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: white;
+        text-decoration: none;
+        font-size: 0.9rem;
+        padding: 0.5rem;
+        border-radius: 20px;
+        transition: background-color 0.3s;
+    }
+
+    .login-btn:hover, .account-btn:hover {
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .login-icon {
+        width: 24px;
+        height: 24px;
+        background: var(--header-bg);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .signup-btn {
+        background: white;
+        color: var(--header-bg);
+        text-decoration: none;
+        padding: 0.75rem 1.5rem;
+        border-radius: 25px;
+        font-weight: 500;
+        transition: transform 0.3s;
+    }
+
+    .signup-btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .logout-btn {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        text-decoration: none;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        transition: background-color 0.3s;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .logout-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Hamburger Menu */
+    .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        padding: 5px;
+        background: none;
+        border: none;
+    }
+
+    .hamburger span {
+        width: 25px;
+        height: 3px;
+        background: white;
+        margin: 3px 0;
+        transition: 0.3s;
+        border-radius: 2px;
+    }
+
+    .hamburger.active span:nth-child(1) {
+        transform: rotate(-45deg) translate(-5px, 6px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+        transform: rotate(45deg) translate(-5px, -6px);
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: var(--header-bg);
+        z-index: 1000;
+        padding: 2rem;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-in-out;
+        overflow-y: auto;
+    }
+
+    .mobile-menu.active {
+        transform: translateX(0);
+    }
+
+    .mobile-menu-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+    .mobile-menu-close {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 2rem;
+        cursor: pointer;
+        padding: 0.5rem;
+        line-height: 1;
+        transition: opacity 0.3s;
+    }
+
+    .mobile-menu-close:hover {
+        opacity: 0.8;
+    }
+
+    .mobile-nav-links {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .mobile-nav-link {
+        color: white;
+        text-decoration: none;
+        font-size: 1.2rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        transition: opacity 0.3s;
+    }
+
+    .mobile-nav-link:hover {
+        opacity: 0.8;
+    }
+
+    .mobile-user-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .mobile-login-btn, .mobile-account-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: white;
+        text-decoration: none;
+        font-size: 1.1rem;
+        padding: 1rem;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 10px;
+        transition: background-color 0.3s;
+    }
+
+    .mobile-login-btn:hover, .mobile-account-btn:hover {
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .mobile-signup-btn {
+        background: white;
+        color: var(--header-bg);
+        text-decoration: none;
+        padding: 1rem;
+        border-radius: 10px;
+        font-weight: 500;
+        text-align: center;
+        transition: transform 0.3s;
+    }
+
+    .mobile-signup-btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .mobile-logout-btn {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        text-decoration: none;
+        padding: 1rem;
+        border-radius: 10px;
+        font-weight: 500;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        transition: background-color 0.3s;
+    }
+
+    .mobile-logout-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Bottom Category Bar */
+    .category-bar {
+        background: var(--category-bg);
+        padding: 1rem 2rem;
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        /* overflow: hidden; */
+    }
+
+    .browse-category {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #343A40;
+        text-decoration: none;
+        font-weight: 600;
+        cursor: pointer;
+        position: relative;
+    }
+
+    /* Dropdown Menu Styles */
+    .category-dropdown {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: white;
+        border: 1px solid #E9ECEF;
+        border-radius: 8px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        min-width: 280px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: all 0.3s ease;
+        z-index: 1000;
+        margin-top: 8px;
+    }
+
+    .browse-category:hover .category-dropdown {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .dropdown-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 20px;
+        border-bottom: 1px solid #F8F9FA;
+        transition: background-color 0.2s ease;
+        cursor: pointer;
+    }
+
+    .dropdown-item:last-child {
+        border-bottom: none;
+    }
+
+    .dropdown-item:hover {
+        background-color: #F8F9FA;
+    }
+
+    .dropdown-icon {
+        font-size: 20px;
+        width: 24px;
+        text-align: center;
+    }
+
+    .dropdown-content h4 {
+        color: #343A40;
+        font-size: 14px;
+        font-weight: 600;
+        margin: 0 0 4px 0;
+    }
+
+    .dropdown-content p {
+        color: #6C757D;
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.4;
+    }
+
+    /* Dropdown arrow */
+    .category-dropdown::before {
+        content: '';
+        position: absolute;
+        top: -6px;
+        left: 20px;
+        width: 12px;
+        height: 12px;
+        background: white;
+        border-left: 1px solid #E9ECEF;
+        border-top: 1px solid #E9ECEF;
+        transform: rotate(45deg);
+    }
+
+    /* Ensure smooth hover experience */
+    .browse-category:hover .chevron-down {
+        transform: rotate(45deg) scale(1.1);
+        transition: transform 0.2s ease;
+    }
+
+    /* Prevent dropdown from disappearing when moving to dropdown content */
+    .category-dropdown:hover {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .grid-icon {
+        width: 16px;
+        height: 16px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+        gap: 1px;
+    }
+
+    .grid-icon span {
+        background: #343A40;
+        border-radius: 1px;
+    }
+
+    .chevron-down {
+        width: 12px;
+        height: 12px;
+        border-right: 2px solid #343A40;
+        border-bottom: 2px solid #343A40;
+        transform: rotate(45deg);
+    }
+
+    .separator {
+        width: 1px;
+        height: 20px;
+        background: #ADB5BD;
+    }
+
+    .category-links {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    .category-links::-webkit-scrollbar {
+        display: none;
+    }
+
+    .category-link {
+        color: #343A40;
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: color 0.3s;
+        white-space: nowrap;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        transition: all 0.3s;
+    }
+
+    .category-link:hover {
+        color: var(--header-bg);
+        background: rgba(26, 102, 255, 0.1);
+    }
+
+    .srs-left-side{
+        display: flex;
+        gap: 40px;
+        width: -webkit-fill-available;
+    }
+    .srs-right-side{
+        display: flex;
+        gap: 40px;
+        width: -webkit-fill-available;
+        justify-content: flex-end;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+        .search-container {
+            max-width: 300px;
+            display: none;
+        }
+        .srs-left-side{
+            width: fit-content;
+        }
+        
+        .category-links {
+            gap: 1.5rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .top-nav {
+            padding: 1rem;
+        }
+
+        .logo-image {
+            width: 100px;
+            max-height: 40px;
+        }
+
+        .srs-left-side {
+            gap: 20px;
+        }
+
+        .srs-right-side {
+            gap: 20px;
+        }
+
+        .search-container {
+            max-width: 200px;
+        }
+
+        .nav-links {
+            display: none;
+        }
+
+        .user-actions {
+            display: none;
+        }
+
+        .hamburger {
+            display: flex;
+        }
+
+        .category-bar {
+            padding: 1rem;
+        }
+
+        .browse-category {
+            display: none;
+        }
+
+        .category-dropdown {
+            display: none;
+        }
+
+        .separator {
+            display: none;
+        }
+
+        .category-links {
+            gap: 1rem;
+            padding: 0 1rem;
+        }
+
+        .category-link {
+            font-size: 0.85rem;
+            padding: 0.4rem 0.8rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .logo-text {
+            font-size: 1rem;
+        }
+
+        .search-container {
+            max-width: 150px;
+        }
+
+        .search-bar {
+            padding: 12px 16px;
+            font-size: 0.8rem;
+        }
+
+        .category-links {
+            gap: 0.8rem;
+            padding: 0 0.5rem;
+        }
+
+        .category-link {
+            font-size: 0.8rem;
+            padding: 0.3rem 0.6rem;
+        }
+    }
+
+    @media (max-width: 360px) {
+        .srs-left-side {
+            gap: 10px;
+        }
+
+        .search-container {
+            max-width: 120px;
+        }
+
+        .search-bar {
+            padding: 10px 12px;
+            font-size: 0.75rem;
+        }
+    }
+</style>
+
+
+<header class="srs-header">
+    <!-- Top Navigation Bar -->
+    <nav class="top-nav">
+        <div class="srs-left-side">
+            <a href="{{ routes.root_url }}" class="logo">
+                {% if section.settings.logo != blank %}
+                    <img src="{{ section.settings.logo | image_url: width: 120 }}" alt="{{ shop.name }}" class="logo-image">
+                {% else %}
+                    <div class="logo-icon"></div>
+                {% endif %}
+                <div class="logo-text">
+                    <span>{{ section.settings.brand_name_line1 }}</span>
+                    <span>{{ section.settings.brand_name_line2 }}</span>
+                </div>
+            </a>
+
+            <div class="search-container">
+                <form action="{{ routes.search_url }}" method="get" class="search-form">
+                    <input type="text" name="q" class="search-bar" placeholder="{{ section.settings.search_placeholder }}" value="{{ search.terms | escape }}">
+                    <button type="submit" class="search-button">
+                        <div class="search-icon"></div>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="srs-right-side">
+            <div class="nav-links">
+                {% for link in linklists[section.settings.main_menu].links %}
+                    <a href="{{ link.url }}" class="nav-link">{{ link.title }}</a>
+                {% endfor %}
+            </div>
+
+            <div class="user-actions">
+                {% if customer %}
+                    <!-- User is logged in -->
+                    <a href="{{ routes.account_url }}" class="account-btn">
+                        My Account
+                    </a>
+                    <a href="{{ routes.account_logout_url }}" class="logout-btn">Logout</a>
+                {% else %}
+                    <!-- User is not logged in -->
+                    <a href="{{ routes.account_login_url }}" class="login-btn">
+                        Log in
+                    </a>
+                    <a href="{{ routes.account_register_url }}" class="signup-btn">Sign up</a>
+                {% endif %}
+            </div>
+
+            <!-- Hamburger Menu Button -->
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <a href="{{ routes.root_url }}" class="logo">
+                {% if section.settings.logo != blank %}
+                    <img src="{{ section.settings.logo | image_url: width: 100 }}" alt="{{ shop.name }}" class="logo-image">
+                {% else %}
+                    <div class="logo-icon"></div>
+                {% endif %}
+                <div class="logo-text">
+                    <span>{{ section.settings.brand_name_line1 }}</span>
+                    <span>{{ section.settings.brand_name_line2 }}</span>
+                </div>
+            </a>
+            <button class="mobile-menu-close" id="mobileMenuClose">&times;</button>
+        </div>
+        
+        <div class="mobile-nav-links">
+            {% for link in linklists[section.settings.main_menu].links %}
+                <a href="{{ link.url }}" class="mobile-nav-link">{{ link.title }}</a>
+            {% endfor %}
+        </div>
+        
+        <div class="mobile-user-actions">
+            {% if customer %}
+                <!-- User is logged in -->
+                <a href="{{ routes.account_url }}" class="mobile-account-btn">
+                    My Account
+                </a>
+                <a href="{{ routes.account_logout_url }}" class="mobile-logout-btn">Logout</a>
+            {% else %}
+                <!-- User is not logged in -->
+                <a href="{{ routes.account_login_url }}" class="mobile-login-btn">
+                    Log in
+                </a>
+                <a href="{{ routes.account_register_url }}" class="mobile-signup-btn">Sign up</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Bottom Category Bar -->
+    <div class="category-bar">
+        <div class="browse-category">
+            <div class="grid-icon">
+                <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2.026 1.984H6.026V5.984H2.026V1.984ZM1.514 0.992002C1.36467 0.992002 1.242 1.04 1.146 1.136C1.05 1.232 1.002 1.35467 1.002 1.504V6.496C1.002 6.64534 1.05 6.768 1.146 6.864C1.242 6.96 1.36467 7.008 1.514 7.008H6.506C6.65533 7.008 6.778 6.96 6.874 6.864C6.97 6.768 7.018 6.64534 7.018 6.496V1.504C7.018 1.35467 6.97 1.232 6.874 1.136C6.778 1.04 6.65533 0.992002 6.506 0.992002H1.514ZM10.026 1.984V5.984H14.026V1.984H10.026ZM9.514 0.992002H14.506C14.6553 0.992002 14.778 1.04 14.874 1.136C14.97 1.232 15.018 1.35467 15.018 1.504V6.496C15.018 6.64534 14.97 6.768 14.874 6.864C14.778 6.96 14.6553 7.008 14.506 7.008H9.514C9.36467 7.008 9.242 6.96 9.146 6.864C9.05 6.768 9.002 6.64534 9.002 6.496V1.504C9.002 9.35467 9.05 9.232 9.146 9.136C9.242 9.04 9.36467 8.992 9.514 8.992ZM2.026 9.984V13.984H6.026V9.984H2.026ZM1.514 8.992H6.506C6.65533 8.992 6.778 9.04 6.874 9.136C6.97 9.232 7.018 9.35467 7.018 9.504V14.496C7.018 14.6453 6.97 14.768 6.874 14.864C6.778 14.96 6.65533 15.008 6.506 15.008H1.514C1.36467 15.008 1.242 14.96 1.146 14.864C1.05 14.768 1.002 14.6453 1.002 14.496V9.504C1.002 9.35467 1.05 9.232 1.146 9.136C1.242 9.04 1.36467 8.992 1.514 8.992ZM10.026 9.984V13.984H14.026V9.984H10.026ZM9.514 8.992H14.506C14.6553 8.992 14.778 9.04 14.874 9.136C14.97 9.232 15.018 9.35467 15.018 9.504V14.496C15.018 14.6453 14.97 14.768 14.874 14.864C14.778 14.96 14.6553 15.008 14.506 15.008H9.514C9.36467 15.008 9.242 14.96 9.146 14.864C9.05 14.768 9.002 14.6453 9.002 14.496V9.504C9.002 9.35467 9.05 9.232 9.146 9.136C9.242 9.04 9.36467 8.992 9.514 8.992Z" fill="#001E60"/>
+                    </svg>
+                    
+            </div>
+            <span>Browse Category</span>
+            <div class="chevron-down"></div>
+            
+            <!-- Dropdown Menu -->
+            <div class="category-dropdown">
+                {% if section.settings.use_collections_for_categories %}
+                    {% for collection in collections limit: section.settings.max_categories %}
+                        <div class="dropdown-item">
+                            <div class="dropdown-content">
+                                <h4>{{ collection.title }}</h4>
+                                <p>{{ collection.description | truncate: 50 }}</p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    {% for link in linklists[section.settings.dropdown_menu].links limit: section.settings.max_categories %}
+                        <div class="dropdown-item">
+                            <div class="dropdown-content">
+                                <h4>{{ link.title }}</h4>
+                                <p>{{ link.description | default: 'Category' | truncate: 50 }}</p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="separator"></div>
+
+        <nav class="category-links">
+            {% if section.settings.use_collections_for_categories %}
+                {% for collection in collections limit: section.settings.max_categories %}
+                    <a href="{{ collection.url }}" class="category-link">{{ collection.title }}</a>
+                {% endfor %}
+            {% else %}
+                {% for link in linklists[section.settings.category_menu].links limit: section.settings.max_categories %}
+                    <a href="{{ link.url }}" class="category-link">{{ link.title }}</a>
+                {% endfor %}
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+<script>
+    // Hamburger Menu Functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+
+        if (!hamburger || !mobileMenu || !mobileMenuClose) {
+            console.error('Hamburger menu elements not found');
+            return;
+        }
+
+        // Toggle mobile menu
+        hamburger.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            
+            // Prevent body scroll when menu is open
+            if (mobileMenu.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Close mobile menu with close button
+        mobileMenuClose.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            hamburger.classList.remove('active');
+            mobileMenu.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close mobile menu when clicking outside
+        mobileMenu.addEventListener('click', function(e) {
+            if (e.target === mobileMenu) {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Close mobile menu on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Close mobile menu on window resize (if screen becomes larger)
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768 && mobileMenu.classList.contains('active')) {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+    });
+
+    // Touch scrolling for category links on mobile
+    document.addEventListener('DOMContentLoaded', function() {
+        const categoryLinks = document.querySelector('.category-links');
+        
+        if (!categoryLinks) {
+            console.error('Category links not found');
+            return;
+        }
+
+        let isScrolling = false;
+        let startX = 0;
+        let scrollLeft = 0;
+
+        categoryLinks.addEventListener('touchstart', function(e) {
+            isScrolling = true;
+            startX = e.touches[0].pageX - categoryLinks.offsetLeft;
+            scrollLeft = categoryLinks.scrollLeft;
+        });
+
+        categoryLinks.addEventListener('touchmove', function(e) {
+            if (!isScrolling) return;
+            e.preventDefault();
+            const x = e.touches[0].pageX - categoryLinks.offsetLeft;
+            const walk = (x - startX) * 2;
+            categoryLinks.scrollLeft = scrollLeft - walk;
+        });
+
+        categoryLinks.addEventListener('touchend', function() {
+            isScrolling = false;
+        });
+
+        // Mouse scrolling for category links on desktop
+        let isMouseDown = false;
+        let startMouseX = 0;
+        let scrollLeftMouse = 0;
+
+        categoryLinks.addEventListener('mousedown', function(e) {
+            isMouseDown = true;
+            startMouseX = e.pageX - categoryLinks.offsetLeft;
+            scrollLeftMouse = categoryLinks.scrollLeft;
+            categoryLinks.style.cursor = 'grabbing';
+        });
+
+        categoryLinks.addEventListener('mousemove', function(e) {
+            if (!isMouseDown) return;
+            e.preventDefault();
+            const x = e.pageX - categoryLinks.offsetLeft;
+            const walk = (x - startMouseX) * 2;
+            categoryLinks.scrollLeft = scrollLeftMouse - walk;
+        });
+
+        categoryLinks.addEventListener('mouseup', function() {
+            isMouseDown = false;
+            categoryLinks.style.cursor = 'grab';
+        });
+
+        categoryLinks.addEventListener('mouseleave', function() {
+            isMouseDown = false;
+            categoryLinks.style.cursor = 'grab';
+        });
+    });
+
+    // Search functionality enhancement
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchForm = document.querySelector('.search-form');
+        const searchBar = document.querySelector('.search-bar');
+        
+        if (searchForm && searchBar) {
+            // Auto-submit search on Enter key
+            searchBar.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchForm.submit();
+                }
+            });
+
+            // Search suggestions (optional enhancement)
+            searchBar.addEventListener('input', function() {
+                const query = this.value.trim();
+                if (query.length > 2) {
+                    // You can implement AJAX search suggestions here
+                    // For now, we'll just enable the search button
+                    const searchButton = searchForm.querySelector('.search-button');
+                    if (searchButton) {
+                        searchButton.style.opacity = '1';
+                    }
+                }
+            });
+        }
+    });
+</script>
+
+{% schema %}
+{
+  "name": "SRS Header",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Logo Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo Image",
+      "info": "Upload your logo image. Recommended size: 120x50px"
+    },
+    {
+      "type": "header",
+      "content": "Navigation Settings"
+    },
+    {
+      "type": "link_list",
+      "id": "main_menu",
+      "label": "Main Navigation Menu",
+      "default": "main-menu",
+      "info": "Select the menu to display in the top navigation"
+    },
+    {
+      "type": "link_list",
+      "id": "category_menu",
+      "label": "Category Menu",
+      "default": "footer",
+      "info": "Select the menu to display in the category bar (alternative to collections)"
+    },
+    {
+      "type": "link_list",
+      "id": "dropdown_menu",
+      "label": "Dropdown Menu",
+      "default": "footer",
+      "info": "Select the menu to display in the dropdown (alternative to collections)"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_collections_for_categories",
+      "label": "Use Collections for Categories",
+      "default": true,
+      "info": "If enabled, categories will be pulled from collections. If disabled, will use the selected category menu."
+    },
+    {
+      "type": "range",
+      "id": "max_categories",
+      "min": 5,
+      "max": 20,
+      "step": 1,
+      "default": 10,
+      "label": "Maximum Categories to Display",
+      "info": "Maximum number of category links to show in the category bar"
+    },
+    {
+      "type": "header",
+      "content": "Search Settings"
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Search Placeholder Text",
+      "default": "Search 250,000 courses...",
+      "info": "Text to display in the search input field"
+    },
+    {
+      "type": "header",
+      "content": "Branding Settings"
+    },
+    {
+      "type": "text",
+      "id": "brand_name_line1",
+      "label": "Brand Name Line 1",
+      "default": "Bundle",
+      "info": "First line of your brand name"
+    },
+    {
+      "type": "text",
+      "id": "brand_name_line2",
+      "label": "Brand Name Line 2",
+      "default": "Courses",
+      "info": "Second line of your brand name"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "header_background",
+      "label": "Header Background Color",
+      "default": "#1A66FF"
+    },
+    {
+      "type": "color",
+      "id": "category_background",
+      "label": "Category Bar Background",
+      "default": "#F8F9FA"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#FFC107"
+    }
+  ],
+  "presets": [
+    {
+      "name": "SA Header",
+      "category": "Header"
+    }
+  ]
+}
+{% endschema %}

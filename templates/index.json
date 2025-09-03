@@ -1,0 +1,877 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "nxt_hero_section_ChUVtU": {
+      "type": "nxt-hero-section",
+      "blocks": {
+        "stat_card_jQhDU7": {
+          "type": "stat_card",
+          "settings": {
+            "text_color": "#00235f",
+            "stat_number": "100M",
+            "stat_label": "visitors",
+            "bg_type": "image",
+            "bg_color": "#ffffff",
+            "bg_image": "shopify://shop_images/Stat_Image.png"
+          }
+        },
+        "stat_card_nbWzYE": {
+          "type": "stat_card",
+          "settings": {
+            "text_color": "#00235f",
+            "stat_number": "05M",
+            "stat_label": "Sign Ups",
+            "bg_type": "image",
+            "bg_color": "#ffffff",
+            "bg_image": "shopify://shop_images/Stat_Image_1.png"
+          }
+        },
+        "featured_list_7hcfK7": {
+          "type": "featured_list",
+          "settings": {
+            "list_icon": "shopify://shop_images/Item_Image.png",
+            "list_title": "Free AI-powered Learning"
+          }
+        },
+        "featured_list_XJwWYD": {
+          "type": "featured_list",
+          "settings": {
+            "list_icon": "shopify://shop_images/Item_Image_1.png",
+            "list_title": "Free Certificates"
+          }
+        },
+        "featured_list_UB4MYy": {
+          "type": "featured_list",
+          "settings": {
+            "list_icon": "shopify://shop_images/Item_Image_2.png",
+            "list_title": "Amazon"
+          }
+        },
+        "featured_list_Pb8kAz": {
+          "type": "featured_list",
+          "settings": {
+            "list_icon": "shopify://shop_images/Item_Image_3.png",
+            "list_title": "Stanford"
+          }
+        },
+        "featured_list_DgzUEm": {
+          "type": "featured_list",
+          "settings": {
+            "list_icon": "shopify://shop_images/Item_Image_4.png",
+            "list_title": "Business"
+          }
+        },
+        "featured_list_zFDLEB": {
+          "type": "featured_list",
+          "settings": {
+            "list_icon": "shopify://shop_images/Item_Image_5.png",
+            "list_title": "Free SEO Certificates"
+          }
+        },
+        "featured_list_9n6AzD": {
+          "type": "featured_list",
+          "settings": {
+            "list_icon": "shopify://shop_images/Item_Image_6.png",
+            "list_title": "Computer Science"
+          }
+        },
+        "featured_list_MdhYqT": {
+          "type": "featured_list",
+          "settings": {
+            "list_icon": "shopify://shop_images/Item_Image_7.png",
+            "list_title": "Tech Career Training"
+          }
+        },
+        "featured_list_EVWXdC": {
+          "type": "featured_list",
+          "settings": {
+            "list_title": "Google"
+          }
+        },
+        "featured_list_d3BADN": {
+          "type": "featured_list",
+          "settings": {
+            "list_icon": "shopify://shop_images/Item_Image_9.png",
+            "list_title": "Personal Development"
+          }
+        }
+      },
+      "block_order": [
+        "stat_card_jQhDU7",
+        "stat_card_nbWzYE",
+        "featured_list_7hcfK7",
+        "featured_list_XJwWYD",
+        "featured_list_UB4MYy",
+        "featured_list_Pb8kAz",
+        "featured_list_DgzUEm",
+        "featured_list_zFDLEB",
+        "featured_list_9n6AzD",
+        "featured_list_MdhYqT",
+        "featured_list_EVWXdC",
+        "featured_list_d3BADN"
+      ],
+      "name": "Hero Section",
+      "settings": {
+        "heading": "Lets Find the best courses, wherever they exist.",
+        "subheading": "Discover thousands of free online courses from top universities and companies around the world. Learn something new today.",
+        "bg_type_hero": "image",
+        "bg_gradient_hero": "linear-gradient(180deg, rgba(138, 176, 242, 0.2), rgba(176, 202, 246, 0.2) 57.69%, rgba(84, 140, 236, 0.16) 100%)",
+        "bg_image_hero": "shopify://shop_images/Hero_Section.png",
+        "hero_image": "shopify://shop_images/Highlight_Image.png",
+        "student_count": "17K+ Student already Enroll",
+        "avatar_1": "shopify://shop_images/portrait-of-smiling-male-university-student-with-b-2024-02-09-14-45-35-PEQXTVB.jpg_2.png",
+        "avatar_2": "shopify://shop_images/woman-studying-in-the-university-2023-11-27-05-18-30-ND466C5.jpeg_2.png",
+        "avatar_3": "shopify://shop_images/pensive-arabian-student-listening-to-speaker-at-le-2023-11-27-05-30-49-LUM59EJ.jpg_2.png",
+        "featured_title": "Featured",
+        "featured_description": "<p>Or browse by <a href=\"/collections/all\" title=\"All products\">subject</a> or <a href=\"/collections/all\" title=\"All products\">university</a></p>",
+        "featured_button_text": "Learn more",
+        "featured_link": "/collections/all",
+        "featured_button_svg": "<svg width=\"16\" height=\"17\" viewbox=\"0 0 16 17\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<g clip-path=\"url(#clip0_94_5460)\">\n<path d=\"M7.99999 1.1283C3.87199 1.1283 0.533325 4.46696 0.533325 8.59496C0.533325 12.723 3.87199 16.0616 7.99999 16.0616C12.128 16.0616 15.4667 12.723 15.4667 8.59496C15.4667 4.46696 12.128 1.1283 7.99999 1.1283ZM8.53333 12.2856C8.37333 12.4456 8.14933 12.5203 7.87199 12.5203C7.58399 12.5203 7.34933 12.4456 7.19999 12.2856C7.03999 12.1363 6.96533 11.9123 6.96533 11.635C6.96533 11.347 7.03999 11.123 7.19999 10.9736C7.35999 10.8243 7.58399 10.7496 7.88266 10.7496C8.17066 10.7496 8.39466 10.8243 8.55466 10.9736C8.71466 11.123 8.78933 11.347 8.78933 11.635C8.76799 11.9123 8.69333 12.1363 8.53333 12.2856ZM10.2507 7.53896C10.08 7.8163 9.74933 8.12563 9.25866 8.47763C8.92799 8.72296 8.71466 8.91496 8.62933 9.04296C8.54399 9.17096 8.50133 9.34163 8.50133 9.5443V9.85363H7.11466V9.46963C7.11466 9.13896 7.18933 8.85096 7.32799 8.59496C7.46666 8.34963 7.73333 8.08296 8.10666 7.80563C8.46933 7.54963 8.71466 7.3363 8.83199 7.16563C8.94933 7.00563 9.00266 6.8243 9.00266 6.62163C9.00266 6.39763 8.91733 6.22696 8.75733 6.10963C8.58666 5.9923 8.36266 5.9283 8.06399 5.9283C7.54133 5.9283 6.95466 6.09896 6.28266 6.4403L5.71733 5.29896C6.49599 4.86163 7.31733 4.6483 8.18133 4.6483C8.89599 4.6483 9.46133 4.81896 9.88799 5.1603C10.3147 5.50163 10.5173 5.9603 10.5173 6.5363C10.5067 6.93096 10.4213 7.26163 10.2507 7.53896Z\" fill=\"#06213D\"></path>\n</g>\n<defs>\n<clippath id=\"clip0_94_5460\">\n<rect width=\"16\" height=\"16\" fill=\"white\" transform=\"translate(0 0.594971)\"></rect>\n</clippath>\n</defs>\n</svg>",
+        "bg_type_featured": "color",
+        "bg_gradient_featured": "linear-gradient(180deg, rgba(138, 176, 242, 0.2), rgba(176, 202, 246, 0.2) 57.69%, rgba(84, 140, 236, 0.16) 100%)",
+        "padding_top": 21,
+        "padding_bottom": 21,
+        "background_color": "#ffffff"
+      }
+    },
+    "rh_free_certificate_section_DzfMim": {
+      "type": "rh-free-certificate-section",
+      "blocks": {
+        "accordion_item_h47fze": {
+          "type": "accordion_item",
+          "settings": {
+            "accordion_title": "1300+ Universities",
+            "is_expanded": false,
+            "browse_all_link": "",
+            "browse_all_text": "Browse All"
+          }
+        },
+        "accordion_item_LWRqjD": {
+          "type": "accordion_item",
+          "settings": {
+            "accordion_title": "85 Providers",
+            "is_expanded": true,
+            "browse_all_link": "",
+            "browse_all_text": "Browse All"
+          }
+        },
+        "accordion_item_FGcQqq": {
+          "type": "accordion_item",
+          "settings": {
+            "accordion_title": "1700+ Institutions",
+            "is_expanded": false,
+            "browse_all_link": "",
+            "browse_all_text": "Browse All"
+          }
+        },
+        "provider_TggxLT": {
+          "type": "provider",
+          "settings": {
+            "accordion_parent": "accordion_1",
+            "provider_name": "Stanford University"
+          }
+        },
+        "provider_eNEdYh": {
+          "type": "provider",
+          "settings": {
+            "accordion_parent": "accordion_1",
+            "provider_name": "Harvard University"
+          }
+        },
+        "provider_hwdNNh": {
+          "type": "provider",
+          "settings": {
+            "accordion_parent": "accordion_1",
+            "provider_name": "MIT"
+          }
+        },
+        "provider_pPrPUb": {
+          "type": "provider",
+          "settings": {
+            "accordion_parent": "accordion_1",
+            "provider_name": "Yale University"
+          }
+        },
+        "provider_VQGKHE": {
+          "type": "provider",
+          "settings": {
+            "accordion_parent": "accordion_1",
+            "provider_name": "Princeton University"
+          }
+        },
+        "provider_HCXtxN": {
+          "type": "provider",
+          "settings": {
+            "accordion_parent": "accordion_1",
+            "provider_name": "Columbia University"
+          }
+        },
+        "provider_6XLAWM": {
+          "type": "provider",
+          "settings": {
+            "accordion_parent": "accordion_2",
+            "provider_name": "Coursera"
+          }
+        },
+        "provider_6HaM8g": {
+          "type": "provider",
+          "settings": {
+            "accordion_parent": "accordion_2",
+            "provider_name": "edX"
+          }
+        },
+        "provider_QTfPBm": {
+          "type": "provider",
+          "settings": {
+            "accordion_parent": "accordion_2",
+            "provider_name": "FutureLearn"
+          }
+        },
+        "provider_yXkbxK": {
+          "type": "provider",
+          "settings": {
+            "accordion_parent": "accordion_2",
+            "provider_name": "Udemy"
+          }
+        },
+        "provider_BGe966": {
+          "type": "provider",
+          "settings": {
+            "accordion_parent": "accordion_2",
+            "provider_name": "LinkedIn Learning"
+          }
+        },
+        "provider_wRDjxz": {
+          "type": "provider",
+          "settings": {
+            "accordion_parent": "accordion_2",
+            "provider_name": "Noble Desktop"
+          }
+        },
+        "provider_VJPmgB": {
+          "type": "provider",
+          "settings": {
+            "accordion_parent": "accordion_3",
+            "provider_name": "Georgia Tech"
+          }
+        },
+        "provider_KjiEmA": {
+          "type": "provider",
+          "settings": {
+            "accordion_parent": "accordion_3",
+            "provider_name": "UC Berkeley"
+          }
+        },
+        "provider_9fzVaQ": {
+          "type": "provider",
+          "settings": {
+            "accordion_parent": "accordion_3",
+            "provider_name": "University of Michigan"
+          }
+        },
+        "provider_FCAjfi": {
+          "type": "provider",
+          "settings": {
+            "accordion_parent": "accordion_3",
+            "provider_name": "University of Pennsylvania"
+          }
+        },
+        "provider_6wqDgK": {
+          "type": "provider",
+          "settings": {
+            "accordion_parent": "accordion_3",
+            "provider_name": "Duke University"
+          }
+        },
+        "provider_GNEXQB": {
+          "type": "provider",
+          "settings": {
+            "accordion_parent": "accordion_3",
+            "provider_name": "Northwestern University"
+          }
+        }
+      },
+      "block_order": [
+        "accordion_item_h47fze",
+        "accordion_item_LWRqjD",
+        "accordion_item_FGcQqq",
+        "provider_TggxLT",
+        "provider_eNEdYh",
+        "provider_hwdNNh",
+        "provider_pPrPUb",
+        "provider_VQGKHE",
+        "provider_HCXtxN",
+        "provider_6XLAWM",
+        "provider_6HaM8g",
+        "provider_QTfPBm",
+        "provider_yXkbxK",
+        "provider_BGe966",
+        "provider_wRDjxz",
+        "provider_VJPmgB",
+        "provider_KjiEmA",
+        "provider_9fzVaQ",
+        "provider_FCAjfi",
+        "provider_6wqDgK",
+        "provider_GNEXQB"
+      ],
+      "name": "SA Free Certificate Accordion",
+      "settings": {
+        "section_background_color": "#ffffff",
+        "section_padding_top": 50,
+        "section_padding_horizontal": 20,
+        "section_padding_bottom": 50,
+        "container_max_width": 1400,
+        "section_title": "Free Certificates From Top Universities",
+        "section_subtitle": "600+ courses with free certificates from top universities such as Stanford, Georgia Tech, Harvard, and more.",
+        "button_text": "Browse All Collections",
+        "button_link": "",
+        "section_image": "shopify://shop_images/certificate.png",
+        "section_image_alt": "Certificate",
+        "section_header_gap": 22,
+        "section_header_margin_bottom": 40,
+        "text_gap": 22,
+        "section_content_gap": 40,
+        "accordion_wrapper_width": 55,
+        "accordion_wrapper_gap": 20,
+        "image_wrapper_width": 45,
+        "section_title_color": "#101828",
+        "section_title_font_size": 36,
+        "section_title_line_height": 44,
+        "section_title_text_align": "left",
+        "section_subtitle_color": "#667085",
+        "section_subtitle_font_size": 16,
+        "section_subtitle_line_height": 24,
+        "section_subtitle_text_align": "left",
+        "button_gap": 8,
+        "button_padding_top": 12,
+        "button_padding_bottom": 12,
+        "button_padding_left": 24,
+        "button_padding_right": 24,
+        "button_background_color": "#0053E2",
+        "button_text_color": "#ffffff",
+        "button_border_radius": 50,
+        "button_font_size": 16,
+        "button_line_height": 24,
+        "accordion_card_padding": 24,
+        "accordion_card_background": "linear-gradient(0deg, #F2F3F8 0%, #F2F3F8 100%)",
+        "accordion_card_border_radius": 20,
+        "accordion_card_outline_width": 1.5,
+        "accordion_card_outline_color": "rgba(0, 59, 160, 0.08)",
+        "accordion_card_gap": 18,
+        "accordion_title_color": "#00235F",
+        "accordion_title_font_size": 30,
+        "accordion_title_line_height": 38
+      }
+    },
+    "nxt_showcase_section_pc4aHx": {
+      "type": "nxt-showcase-section",
+      "blocks": {
+        "showcase_card_zkztYb": {
+          "type": "showcase_card",
+          "settings": {
+            "card_url": "shopify://collections/all",
+            "before_card_heading": "The",
+            "card_heading": "Best Online Course",
+            "highlight_text": "Of All Time!",
+            "show_rating": true,
+            "show_student_count": true,
+            "show_cc": true,
+            "rating": 4.8,
+            "reviews_count": "270+ reviews",
+            "student_count": "17K+ Student already Enroll",
+            "avatar_1": "shopify://shop_images/portrait-of-smiling-male-university-student-with-b-2024-02-09-14-45-35-PEQXTVB.jpg_2.png",
+            "avatar_2": "shopify://shop_images/woman-studying-in-the-university-2023-11-27-05-18-30-ND466C5.jpeg_2.png",
+            "avatar_3": "shopify://shop_images/pensive-arabian-student-listening-to-speaker-at-le-2023-11-27-05-30-49-LUM59EJ.jpg_2.png",
+            "cc_logo": "shopify://shop_images/cc_logo.png",
+            "bg_type_showcase": "image",
+            "bg_gradient_showcase": "",
+            "background_image": "shopify://shop_images/showcase-1.png"
+          }
+        },
+        "showcase_card_qPh4nN": {
+          "type": "showcase_card",
+          "settings": {
+            "card_url": "shopify://collections/all",
+            "before_card_heading": "The Most",
+            "card_heading": "Popular Online Course",
+            "highlight_text": "2025",
+            "show_rating": true,
+            "show_student_count": false,
+            "show_cc": true,
+            "rating": 4.8,
+            "reviews_count": "270+ reviews",
+            "student_count": "17K+ Student already Enroll",
+            "avatar_1": "shopify://shop_images/portrait-of-smiling-male-university-student-with-b-2024-02-09-14-45-35-PEQXTVB.jpg_2.png",
+            "avatar_2": "shopify://shop_images/woman-studying-in-the-university-2023-11-27-05-18-30-ND466C5.jpeg_2.png",
+            "avatar_3": "shopify://shop_images/pensive-arabian-student-listening-to-speaker-at-le-2023-11-27-05-30-49-LUM59EJ.jpg_2.png",
+            "cc_logo": "shopify://shop_images/cc_logo.png",
+            "bg_type_showcase": "image",
+            "bg_gradient_showcase": "",
+            "background_image": "shopify://shop_images/showcase-2.png"
+          }
+        }
+      },
+      "block_order": [
+        "showcase_card_zkztYb",
+        "showcase_card_qPh4nN"
+      ],
+      "name": "Showcase Section",
+      "settings": {
+        "heading": "Rankings of the Best's",
+        "subheading": "Over 250,000 reviews written by Class Central users help you pick the best course.",
+        "padding_top": 40,
+        "padding_bottom": 36,
+        "background_color": "#ffffff"
+      }
+    },
+    "nxt_grid_slider_eaWbFn": {
+      "type": "nxt-grid-slider",
+      "blocks": {
+        "trusted_logo_XG7bkf": {
+          "type": "trusted_logo",
+          "settings": {
+            "logo": "shopify://shop_images/Item_SVG.png"
+          }
+        },
+        "trusted_logo_8tPCyW": {
+          "type": "trusted_logo",
+          "settings": {
+            "logo": "shopify://shop_images/Item_SVG_1.png"
+          }
+        },
+        "trusted_logo_CcNHna": {
+          "type": "trusted_logo",
+          "settings": {
+            "logo": "shopify://shop_images/Item_SVG_2.png"
+          }
+        },
+        "trusted_logo_BtykhY": {
+          "type": "trusted_logo",
+          "settings": {
+            "logo": "shopify://shop_images/Item_SVG_3.png"
+          }
+        },
+        "trusted_logo_WbkdKg": {
+          "type": "trusted_logo",
+          "settings": {
+            "logo": "shopify://shop_images/Item_SVG_4.png"
+          }
+        },
+        "trusted_logo_dnHGgR": {
+          "type": "trusted_logo",
+          "settings": {
+            "logo": "shopify://shop_images/Item_SVG_5.png"
+          }
+        },
+        "trusted_logo_RP68ep": {
+          "type": "trusted_logo",
+          "settings": {
+            "logo": "shopify://shop_images/Item_SVG_9.png"
+          }
+        },
+        "trusted_logo_qN7kmc": {
+          "type": "trusted_logo",
+          "settings": {
+            "logo": "shopify://shop_images/Item_SVG_6.png"
+          }
+        },
+        "trusted_logo_frQjGh": {
+          "type": "trusted_logo",
+          "settings": {
+            "logo": "shopify://shop_images/Item_SVG_7.png"
+          }
+        },
+        "trusted_logo_DnciJh": {
+          "type": "trusted_logo",
+          "settings": {
+            "logo": "shopify://shop_images/Item_SVG_8.png"
+          }
+        },
+        "trusted_logo_aTBE9R": {
+          "type": "trusted_logo",
+          "settings": {
+            "logo": "shopify://shop_images/Item_SVG.png"
+          }
+        },
+        "trusted_logo_CemCT3": {
+          "type": "trusted_logo",
+          "settings": {
+            "logo": "shopify://shop_images/Item_SVG_2.png"
+          }
+        },
+        "trusted_logo_JXFFMG": {
+          "type": "trusted_logo",
+          "settings": {
+            "logo": "shopify://shop_images/Item_SVG_4.png"
+          }
+        },
+        "trusted_logo_PbdeLH": {
+          "type": "trusted_logo",
+          "settings": {
+            "logo": "shopify://shop_images/Item_SVG_6.png"
+          }
+        }
+      },
+      "block_order": [
+        "trusted_logo_XG7bkf",
+        "trusted_logo_8tPCyW",
+        "trusted_logo_CcNHna",
+        "trusted_logo_BtykhY",
+        "trusted_logo_WbkdKg",
+        "trusted_logo_dnHGgR",
+        "trusted_logo_RP68ep",
+        "trusted_logo_qN7kmc",
+        "trusted_logo_frQjGh",
+        "trusted_logo_DnciJh",
+        "trusted_logo_aTBE9R",
+        "trusted_logo_CemCT3",
+        "trusted_logo_JXFFMG",
+        "trusted_logo_PbdeLH"
+      ],
+      "name": "NXT Grid Slider",
+      "settings": {
+        "heading": "As seen in",
+        "padding_top": 36,
+        "padding_bottom": 53,
+        "background_color": "#ffffff"
+      }
+    },
+    "rh_free_features_ekj4ni": {
+      "type": "rh-free-features",
+      "blocks": {
+        "stat_card_z8Lwej": {
+          "type": "stat_card",
+          "settings": {
+            "stat_icon": "shopify://shop_images/followers.png",
+            "stat_number": "35M",
+            "stat_label": "Follows",
+            "delta_icon": "✦",
+            "delta_number": "45,607",
+            "delta_text": "follows in the past 7 days"
+          }
+        },
+        "stat_card_4yxRhc": {
+          "type": "stat_card",
+          "settings": {
+            "stat_icon": "shopify://shop_images/bookmarks.png",
+            "stat_number": "20M",
+            "stat_label": "Bookmarks",
+            "delta_icon": "✦",
+            "delta_number": "55,435",
+            "delta_text": "courses bookmarked in the past 7 days"
+          }
+        },
+        "stat_card_TEeFaz": {
+          "type": "stat_card",
+          "settings": {
+            "stat_icon": "shopify://shop_images/list.png",
+            "stat_number": "3M",
+            "stat_label": "Lists Created",
+            "delta_icon": "✦",
+            "delta_number": "11,510",
+            "delta_text": "lists created in the past 7 days"
+          }
+        },
+        "image_card_Pt7DWi": {
+          "type": "image_card",
+          "settings": {
+            "background_image": "shopify://shop_images/mountain_bg.png",
+            "card_number": "100M",
+            "card_label": "visitors"
+          }
+        },
+        "image_card_jbbMWb": {
+          "type": "image_card",
+          "settings": {
+            "background_image": "shopify://shop_images/flower_bg.png",
+            "card_number": "05M",
+            "card_label": "Sign Ups"
+          }
+        }
+      },
+      "block_order": [
+        "stat_card_z8Lwej",
+        "stat_card_4yxRhc",
+        "stat_card_TEeFaz",
+        "image_card_Pt7DWi",
+        "image_card_jbbMWb"
+      ],
+      "name": "SA Free Features",
+      "settings": {
+        "background_color": "#ffffff",
+        "section_padding_top": 50,
+        "section_padding_horizontal": 20,
+        "section_padding_bottom": 50,
+        "container_background_color": "#0053e2",
+        "container_border_radius": 24,
+        "container_min_height": 500,
+        "banner_gap": 30,
+        "banner_padding": 30,
+        "left_bg_image": "shopify://shop_images/left_bg.png",
+        "right_bg_image": "shopify://shop_images/right_bg.png",
+        "grid_bg_image": "shopify://shop_images/Grid-bg.png",
+        "stat_cards_gap": 20,
+        "stat_card_padding": 18,
+        "stat_card_background": "#f2f3f8",
+        "stat_card_border_radius": 20,
+        "stat_card_content_gap": 12,
+        "stat_header_gap": 12,
+        "stat_icon_size": 56,
+        "stat_content_gap": 4,
+        "stat_number_color": "#00235f",
+        "stat_number_font_size": 24,
+        "stat_number_line_height": 32,
+        "stat_label_color": "#00235f",
+        "stat_label_font_size": 16,
+        "stat_label_line_height": 24,
+        "delta_icon_color": "#0053e2",
+        "delta_number_color": "#0053e2",
+        "delta_text_color": "#344054",
+        "delta_font_size": 14,
+        "delta_line_height": 20,
+        "center_content_gap": 35,
+        "content_wrapper_gap": 22,
+        "signup_icon": "shopify://shop_images/user-add.png",
+        "signup_text": "13,645 sign ups in the past 7 days",
+        "signup_text_color": "#ffffff",
+        "signup_text_font_size": 15,
+        "signup_text_line_height": 22,
+        "signup_icon_size": 26,
+        "signup_banner_padding": 9,
+        "signup_banner_background": "#ffffff33",
+        "signup_banner_shadow": "1px 9px 50px -8px rgba(139, 139, 139, 0.40)",
+        "signup_banner_border_radius": 120,
+        "signup_banner_outline": 1.5,
+        "signup_banner_outline_color": "#ffffff33",
+        "signup_banner_gap": 9,
+        "main_heading": "Get the most out of Class Central with a free account",
+        "main_heading_color": "#ffffff",
+        "main_heading_font_size": 32,
+        "main_heading_line_height": 40,
+        "main_heading_max_width": 600,
+        "cta_button_text": "Sign up",
+        "cta_button_link": "",
+        "cta_button_text_color": "#101828",
+        "cta_button_font_size": 17,
+        "cta_button_line_height": 26,
+        "cta_button_padding_top": 12,
+        "cta_button_padding_bottom": 12,
+        "cta_button_padding_left": 30,
+        "cta_button_padding_right": 30,
+        "cta_button_background": "#ffffff",
+        "cta_button_border_radius": 40,
+        "image_cards_gap": 20,
+        "image_card_padding": 38,
+        "image_card_background": "linear-gradient(180deg, rgba(138, 176, 242, 0.20) 0%, rgba(176, 202, 246, 0.20) 58%, rgba(84, 140, 236, 0.16) 100%)",
+        "image_card_shadow": "1px 8px 40px -7px rgba(139, 139, 139, 0.10)",
+        "image_card_border_radius": 24,
+        "image_card_outline": 2,
+        "image_card_outline_color": "#8ab0f233",
+        "image_card_content_gap": 10,
+        "image_card_min_height": 200,
+        "card_content_gap": 3,
+        "card_number_color": "#00235f",
+        "card_number_font_size": 48,
+        "card_number_line_height": 58,
+        "card_label_color": "#00235f",
+        "card_label_font_size": 22,
+        "card_label_line_height": 26
+      }
+    },
+    "srs_news_section_6Cgyij": {
+      "type": "srs-news-section",
+      "name": "SA News Section",
+      "settings": {
+        "section_title": "Get the latest news and analysis in online education.",
+        "section_padding": 50,
+        "blog_handle": "news",
+        "posts_limit": 10,
+        "slider_posts_limit": 5
+      }
+    },
+    "rh_popular_collection_QihKxn": {
+      "type": "rh-popular-collection",
+      "blocks": {
+        "collection_item_8nkE8i": {
+          "type": "collection_item",
+          "settings": {
+            "collection_image": "shopify://shop_images/company_4.png",
+            "collection_title": "Collection 1",
+            "collection_link": "shopify://collections/courses"
+          }
+        },
+        "collection_item_nWxJBJ": {
+          "type": "collection_item",
+          "settings": {
+            "collection_image": "shopify://shop_images/company_3.png",
+            "collection_title": "Collection 2",
+            "collection_link": ""
+          }
+        },
+        "collection_item_jfjfxe": {
+          "type": "collection_item",
+          "settings": {
+            "collection_image": "shopify://shop_images/company_2.png",
+            "collection_title": "Collection 3",
+            "collection_link": ""
+          }
+        },
+        "collection_item_7gmUri": {
+          "type": "collection_item",
+          "settings": {
+            "collection_image": "shopify://shop_images/company_1.png",
+            "collection_title": "Collection 4",
+            "collection_link": ""
+          }
+        },
+        "collection_item_NXU9tc": {
+          "type": "collection_item",
+          "settings": {
+            "collection_image": "shopify://shop_images/company_1.jpg",
+            "collection_title": "Collection 5",
+            "collection_link": ""
+          }
+        },
+        "collection_item_MFdz4K": {
+          "type": "collection_item",
+          "settings": {
+            "collection_image": "shopify://shop_images/company_5.png",
+            "collection_title": "Collection",
+            "collection_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_item_8nkE8i",
+        "collection_item_nWxJBJ",
+        "collection_item_jfjfxe",
+        "collection_item_7gmUri",
+        "collection_item_NXU9tc",
+        "collection_item_MFdz4K"
+      ],
+      "name": "SA Popular Collection",
+      "settings": {
+        "section_background_color": "#ffffff",
+        "section_padding_top": 50,
+        "section_padding_horizontal": 20,
+        "section_padding_bottom": 50,
+        "collection_title": "Browse our popular curated collections",
+        "collection_subtitle": "Over 250,000 reviews written by Class Central users help you pick the best course.",
+        "button_text": "Browse All Collections",
+        "button_link": "shopify://collections/all",
+        "collection_wrapper_gap": 36,
+        "collection_header_gap": 22,
+        "text_gap": 22,
+        "collection_grid_gap": 27,
+        "collection_card_min_width": 300,
+        "collection_title_color": "#101828",
+        "collection_title_font_size": 36,
+        "collection_title_line_height": 44,
+        "collection_title_text_align": "left",
+        "collection_subtitle_color": "#667085",
+        "collection_subtitle_font_size": 16,
+        "collection_subtitle_line_height": 24,
+        "collection_subtitle_text_align": "left",
+        "button_gap": 8,
+        "button_padding_top": 12,
+        "button_padding_bottom": 12,
+        "button_padding_left": 24,
+        "button_padding_right": 24,
+        "button_background_color": "#0053e2",
+        "button_text_color": "#ffffff",
+        "button_border_radius": 50,
+        "button_font_size": 16,
+        "button_line_height": 24,
+        "button_hover_background_color": "#0041b3",
+        "button_hover_shadow": "0px 4px 12px rgba(0, 83, 226, 0.30)",
+        "collection_card_background": "#ffffff",
+        "collection_card_shadow": "0px 0px 6px rgba(144, 216, 210, 0.70)",
+        "collection_card_border_radius": 11,
+        "collection_card_hover_transform": 5,
+        "collection_card_hover_shadow": "0px 8px 20px rgba(144, 216, 210, 0.50)",
+        "collection_image_aspect_ratio": "2/1",
+        "collection_image_border_radius": 11,
+        "mobile_collection_wrapper_gap": 30,
+        "mobile_collection_header_gap": 20,
+        "mobile_text_gap": 16,
+        "mobile_collection_title_font_size": 28,
+        "mobile_collection_title_line_height": 36,
+        "mobile_collection_subtitle_font_size": 15,
+        "mobile_collection_subtitle_line_height": 22,
+        "mobile_button_padding_top": 10,
+        "mobile_button_padding_bottom": 10,
+        "mobile_button_padding_left": 20,
+        "mobile_button_padding_right": 20,
+        "mobile_button_font_size": 14,
+        "mobile_button_line_height": 20,
+        "mobile_collection_card_min_width": 250,
+        "mobile_collection_grid_gap": 20,
+        "small_mobile_collection_wrapper_gap": 24,
+        "small_mobile_collection_header_gap": 18,
+        "small_mobile_text_gap": 14,
+        "small_mobile_collection_title_font_size": 24,
+        "small_mobile_collection_title_line_height": 32,
+        "small_mobile_collection_subtitle_font_size": 14,
+        "small_mobile_collection_subtitle_line_height": 20,
+        "small_mobile_button_padding_top": 8,
+        "small_mobile_button_padding_bottom": 8,
+        "small_mobile_button_padding_left": 16,
+        "small_mobile_button_padding_right": 16,
+        "small_mobile_button_font_size": 13,
+        "small_mobile_button_line_height": 18,
+        "small_mobile_collection_grid_gap": 16,
+        "tablet_collection_grid_gap": 24,
+        "desktop_collection_grid_gap": 26,
+        "desktop_collection_title_font_size": 40,
+        "desktop_collection_title_line_height": 48,
+        "desktop_collection_subtitle_font_size": 17,
+        "desktop_collection_subtitle_line_height": 26,
+        "desktop_button_padding_top": 14,
+        "desktop_button_padding_bottom": 14,
+        "desktop_button_padding_left": 28,
+        "desktop_button_padding_right": 28,
+        "desktop_button_font_size": 17,
+        "desktop_button_line_height": 26,
+        "large_desktop_collection_grid_gap": 28,
+        "large_desktop_collection_title_font_size": 44,
+        "large_desktop_collection_title_line_height": 52,
+        "large_desktop_collection_subtitle_font_size": 18,
+        "large_desktop_collection_subtitle_line_height": 28,
+        "large_desktop_button_padding_top": 16,
+        "large_desktop_button_padding_bottom": 16,
+        "large_desktop_button_padding_left": 32,
+        "large_desktop_button_padding_right": 32,
+        "large_desktop_button_font_size": 18,
+        "large_desktop_button_line_height": 28,
+        "extra_large_desktop_collection_grid_gap": 30,
+        "extra_large_desktop_collection_title_font_size": 48,
+        "extra_large_desktop_collection_title_line_height": 56,
+        "extra_large_desktop_collection_subtitle_font_size": 19,
+        "extra_large_desktop_collection_subtitle_line_height": 30,
+        "extra_large_desktop_button_padding_top": 18,
+        "extra_large_desktop_button_padding_bottom": 18,
+        "extra_large_desktop_button_padding_left": 36,
+        "extra_large_desktop_button_padding_right": 36,
+        "extra_large_desktop_button_font_size": 19,
+        "extra_large_desktop_button_line_height": 30
+      }
+    }
+  },
+  "order": [
+    "nxt_hero_section_ChUVtU",
+    "rh_free_certificate_section_DzfMim",
+    "nxt_showcase_section_pc4aHx",
+    "nxt_grid_slider_eaWbFn",
+    "rh_free_features_ekj4ni",
+    "srs_news_section_6Cgyij",
+    "rh_popular_collection_QihKxn"
+  ]
+}

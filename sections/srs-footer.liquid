@@ -1,0 +1,456 @@
+<style>
+    .srs-footer {
+        font-family: 'Everyday Sans', sans-serif;
+        background: {{ section.settings.footer_background_color | default: '#0053E2' }};
+        color: white;
+        padding: 60px 20px 0 20px;
+    }
+    .srs-footer *{
+        margin: 0;
+        text-decoration: none;
+        list-style: none;
+        padding: 0;
+        letter-spacing: normal;
+    }
+    .srs-footer   .footer-container {
+        max-width: 1300px;
+        margin: 0 auto;
+    }
+
+    .srs-footer   .footer-main {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 48px;
+        margin-bottom: 60px;
+    }
+
+    .srs-footer   .footer-brand {
+        max-width: 320px;
+        width: 100%;
+    }
+
+    .srs-footer   .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 22px;
+    }
+
+    .srs-footer   .logo-image {
+        max-height: 60px;
+        width: auto;
+    }
+
+    .srs-footer   .logo-icon {
+        display: flex;
+        align-items: center;
+    }
+
+    .srs-footer   .logo-shape-1 {
+        width: 56px;
+        height: 78px;
+        background: #FFC220;
+        border-radius: 4px;
+    }
+
+    .srs-footer   .logo-shape-2 {
+        width: 118px;
+        height: 53px;
+        background: white;
+        border-radius: 4px;
+        margin-left: -20px;
+    }
+
+    .srs-footer   .logo-text {
+        font-size: 24px;
+        font-weight: 700;
+        color: white;
+    }
+
+    .srs-footer   .brand-heading {
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 28px;
+        margin-bottom: 16px;
+        color: #fff;
+    }
+
+    .srs-footer    .brand-description {
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 20px;
+        color: rgba(255, 255, 255, 0.80);
+        margin-bottom: 24px;
+    }
+
+    .srs-footer   .social-icons {
+        display: flex;
+        gap: 16px;
+    }
+
+    .srs-footer   .social-icon {
+        width: 44px;
+        height: 44px;
+        background: rgba(255, 255, 255, 0.20);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    .srs-footer   .social-icon:hover {
+        background: rgba(255, 255, 255, 0.30);
+    }
+
+    .srs-footer   .footer-nav {
+        display: flex;
+        gap: 48px;
+        flex: 1;
+        justify-content: flex-end;
+    }
+
+    .srs-footer   .nav-heading {
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 24px;
+        margin-bottom: 24px;
+        color: #fff;
+    }
+
+    .srs-footer   .nav-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        
+    }
+        .srs-footer   .nav-list li{
+        line-height:normal;
+
+        
+      }
+
+    .srs-footer   .nav-link {
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 20px;
+        color: #D0D5DD;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .srs-footer  .nav-link:hover {
+        color: white;
+    }
+
+    .srs-footer   .footer-bottom {
+        border-top: 1.5px solid #3375E8;
+        padding: 28px 0;
+        width:clamp(100%, calc(100% + 40px), 120%);
+        margin-left: -20px;
+    }
+
+    .srs-footer   .footer-bottom-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .srs-footer  .copyright {
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 24px;
+    }
+
+    .srs-footer   .legal-links {
+        display: flex;
+        gap: 24px;
+    }
+
+    .srs-footer   .legal-link {
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 24px;
+        color: white;
+        text-decoration: underline;
+        transition: opacity 0.3s ease;
+    }
+
+    .srs-footer   .legal-link:hover {
+        opacity: 0.8;
+    }
+    @media (max-width: 1025px) {
+        .srs-footer    .footer-bottom {
+        width:100%;
+        margin-left: 0px;
+    }
+    }
+
+    @media (max-width: 1024px) {
+        .srs-footer   .footer-main {
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .srs-footer   .footer-nav {
+            justify-content: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .srs-footer   .nav-column {
+            flex: 0 0 calc(50% - 24px);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .srs-footer   .footer-container {
+            padding: 0 15px;
+        }
+
+        .srs-footer   .nav-column {
+            flex: 0 0 100%;
+        }
+
+        .srs-footer   .footer-bottom-content {
+            flex-direction: column;
+            gap: 16px;
+            text-align: center;
+        }
+    }
+</style>
+
+<footer class="srs-footer">
+    <div class="footer-container">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <div class="logo">
+                    {% if section.settings.footer_logo_image %}
+                        <img src="{{ section.settings.footer_logo_image | img_url: 'medium' }}" alt="{{ section.settings.footer_logo_alt_text | default: shop.name }}" class="logo-image">
+                    {% else %}
+                        <span class="logo-text">{{ section.settings.footer_logo_text | default: shop.name }}</span>
+                    {% endif %}
+                </div>
+                
+                <h2 class="brand-heading">{{ section.settings.footer_brand_heading | default: 'Current students can access assistance through the application.' }}</h2>
+                
+                <p class="brand-description">{{ section.settings.footer_brand_description | default: 'Gain Ofsted-recognised certifications, immersive simulations, and AI-powered career coaching tailored to the UK healthcare sector.' }}</p>
+                
+                <div class="social-icons">
+                    
+                        <a href="{{ section.settings.social_twitter_url }}" class="social-icon" target="_blank" rel="noopener">
+                            <svg width="26" height="21" viewBox="0 0 26 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M25.9739 2.51374C25.9739 2.51374 24.9974 4.09474 23.4164 5.16424C23.7419 12.4182 18.4409 20.4627 8.81539 20.4627C4.02589 20.4627 0.956894 18.1377 0.956894 18.1377C0.956894 18.1377 4.72339 18.9282 8.53639 16.0452C4.67689 15.8127 3.74689 12.4647 3.74689 12.4647C3.74689 12.4647 4.81639 12.7437 6.07189 12.3717C1.74739 11.3022 1.93339 7.25674 1.93339 7.25674C1.93339 7.25674 3.00289 7.90774 4.25839 7.90774C0.352394 4.88524 2.67739 1.02574 2.67739 1.02574C2.67739 1.02574 6.21139 6.00124 13.2794 6.41974C12.2564 0.793242 18.7199 -1.81076 22.0214 1.72324C23.7419 1.44424 25.3229 0.467742 25.3229 0.467742C25.3229 0.467742 24.7649 2.37424 23.0444 3.30424C24.4394 3.21124 25.9739 2.51374 25.9739 2.51374Z" fill="white"/>
+                                </svg>                                
+                        </a>
+                   
+                    
+                    
+                        <a href="{{ section.settings.social_instagram_url }}" class="social-icon" target="_blank" rel="noopener">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0.375 12C0.375 6.4665 0.375 4.281 2.328 2.328C4.281 0.375 6.42 0.375 12 0.375C17.58 0.375 19.719 0.375 21.672 2.328C23.625 4.281 23.625 6.4665 23.625 12C23.625 17.5335 23.625 19.719 21.672 21.672C19.719 23.625 17.58 23.625 12 23.625C6.42 23.625 4.281 23.625 2.328 21.672C0.375 19.719 0.375 17.5335 0.375 12ZM21.5325 12C21.5325 6.699 21.5325 5.118 20.184 3.816C18.8355 2.4675 17.301 2.4675 12 2.4675C6.699 2.4675 5.118 2.4675 3.816 3.816C2.4675 5.1645 2.4675 6.699 2.4675 12C2.4675 17.301 2.4675 18.882 3.816 20.184C5.1645 21.5325 6.699 21.5325 12 21.5325C17.301 21.5325 18.882 21.5325 20.184 20.184C21.5325 18.8355 21.5325 17.301 21.5325 12ZM12 6.048C13.5786 6.048 15.0925 6.67508 16.2087 7.7913C17.3249 8.90752 17.952 10.4214 17.952 12C17.952 13.5786 17.3249 15.0925 16.2087 16.2087C15.0925 17.3249 13.5786 17.952 12 17.952C10.4214 17.952 8.90752 17.3249 7.7913 16.2087C6.67508 15.0925 6.048 13.5786 6.048 12C6.048 10.4214 6.67508 8.90752 7.7913 7.7913C8.90752 6.67508 10.4214 6.048 12 6.048ZM12 15.8595C14.139 15.8595 15.8595 14.139 15.8595 12C15.8595 9.861 14.139 8.1405 12 8.1405C9.861 8.1405 8.1405 9.861 8.1405 12C8.1405 14.139 9.861 15.8595 12 15.8595ZM19.5795 5.8155C19.5795 6.5595 18.975 7.2105 18.1845 7.2105C17.4405 7.2105 16.7895 6.5595 16.7895 5.8155C16.7895 5.025 17.4405 4.4205 18.1845 4.4205C18.975 4.4205 19.5795 5.025 19.5795 5.8155Z" fill="white"/>
+                                </svg>                                
+                        </a>
+                    
+                    
+                    
+                        <a href="{{ section.settings.social_facebook_url }}" class="social-icon" target="_blank" rel="noopener">
+                            <svg width="13" height="24" viewBox="0 0 13 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8.09242 23.2996H3.90742V12.8836H0.419922V8.83815H3.90742V5.86215C3.90742 4.15715 4.40342 2.82415 5.39542 1.86315C6.32542 0.964148 7.56542 0.514648 9.11542 0.514648C9.98342 0.514648 11.0219 0.561148 12.2309 0.654148V4.28115H10.0454C8.74342 4.28115 8.09242 4.87015 8.09242 6.04815V8.83815H12.0914L11.5799 12.8836H8.09242V23.2996Z" fill="white"/>
+                                </svg>                                
+                        </a>
+                    
+                    
+                    
+                        <a href="{{ section.settings.social_linkedin_url }}" class="social-icon" target="_blank" rel="noopener">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                    
+                    
+                    
+                        <a href="{{ section.settings.social_youtube_url }}" class="social-icon" target="_blank" rel="noopener">
+                            <svg width="24" height="18" viewBox="0 0 24 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 0.816406C18.696 0.816406 21.3465 0.909406 22.416 1.97891C23.2065 2.76941 23.625 4.40272 23.625 9.00041C23.625 13.5981 23.2065 15.2314 22.416 16.0219C21.3465 17.0914 18.696 17.1844 12 17.1844C5.304 17.1844 2.6535 17.0914 1.584 16.0219C0.7935 15.2314 0.375 13.5981 0.375 9.00041C0.375 4.40272 0.7935 2.76941 1.584 1.97891C2.6535 0.909406 5.304 0.816406 12 0.816406ZM9.582 5.46641V12.0229L15.8595 8.76791L9.582 5.46641Z" fill="white"/>
+                                </svg>                                
+                        </a>
+                    
+                </div>
+            </div>
+
+            <nav class="footer-nav">
+                {% for block in section.blocks %}
+                    {% if block.type == 'menu' %}
+                        <div class="nav-column">
+                            <h3 class="nav-heading">{{ block.settings.menu_title }}</h3>
+                            <ul class="nav-list">
+                                {% for link in linklists[block.settings.menu].links %}
+                                    <li><a href="{{ link.url }}" class="nav-link">{{ link.title }}</a></li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </nav>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="footer-container">
+            <div class="footer-bottom-content">
+                <p class="copyright">{{ section.settings.footer_copyright_text | default: '© Copyright 2025 bundlecourses. All rights reserved.' }}</p>
+                <div class="legal-links">
+                    {% if section.settings.footer_terms_url %}
+                        <a href="{{ section.settings.footer_terms_url }}" class="legal-link">{{ section.settings.footer_terms_text | default: 'Terms of Service' }}</a>
+                    {% endif %}
+                    {% if section.settings.footer_privacy_url %}
+                        <a href="{{ section.settings.footer_privacy_url }}" class="legal-link">{{ section.settings.footer_privacy_text | default: 'Privacy Policy' }}</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+{% schema %}
+{
+  "name": "SA Footer",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "footer_logo_image",
+      "label": "Footer Logo Image"
+    },
+    {
+      "type": "text",
+      "id": "footer_logo_alt_text",
+      "label": "Logo Alt Text",
+      "default": "Bundle Courses"
+    },
+    {
+      "type": "text",
+      "id": "footer_logo_text",
+      "label": "Logo Text (if no image)",
+      "default": "Bundle Courses"
+    },
+    {
+      "type": "text",
+      "id": "footer_brand_heading",
+      "label": "Brand Heading",
+      "default": "Current students can access assistance through the application."
+    },
+    {
+      "type": "textarea",
+      "id": "footer_brand_description",
+      "label": "Brand Description",
+      "default": "Gain Ofsted-recognised certifications, immersive simulations, and AI-powered career coaching tailored to the UK healthcare sector."
+    },
+    {
+      "type": "color",
+      "id": "footer_background_color",
+      "label": "Footer Background Color",
+      "default": "#0053E2"
+    },
+    {
+      "type": "header",
+      "content": "Social Media Links"
+    },
+    {
+      "type": "url",
+      "id": "social_twitter_url",
+      "label": "Twitter URL"
+    },
+    {
+      "type": "url",
+      "id": "social_instagram_url",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "social_facebook_url",
+      "label": "Facebook URL"
+    },
+    {
+      "type": "url",
+      "id": "social_linkedin_url",
+      "label": "LinkedIn URL"
+    },
+    {
+      "type": "url",
+      "id": "social_youtube_url",
+      "label": "YouTube URL"
+    },
+    {
+      "type": "header",
+      "content": "Footer Bottom"
+    },
+    {
+      "type": "text",
+      "id": "footer_copyright_text",
+      "label": "Copyright Text",
+      "default": "© Copyright 2025 bundlecourses. All rights reserved."
+    },
+    {
+      "type": "url",
+      "id": "footer_terms_url",
+      "label": "Terms of Service URL"
+    },
+    {
+      "type": "text",
+      "id": "footer_terms_text",
+      "label": "Terms of Service Text",
+      "default": "Terms of Service"
+    },
+    {
+      "type": "url",
+      "id": "footer_privacy_url",
+      "label": "Privacy Policy URL"
+    },
+    {
+      "type": "text",
+      "id": "footer_privacy_text",
+      "label": "Privacy Policy Text",
+      "default": "Privacy Policy"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu Column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "menu_title",
+          "label": "Menu Title",
+          "default": "Browse by subject"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "SA Footer",
+      "blocks": [
+        {
+          "type": "menu"
+        },
+        {
+          "type": "menu"
+        },
+        {
+          "type": "menu"
+        },
+        {
+          "type": "menu"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,1306 @@
+{% style %}
+.rh-free-certificate-section{
+    padding: {{ section.settings.section_padding_top }}px {{ section.settings.section_padding_horizontal }}px {{ section.settings.section_padding_bottom }}px;
+    background: {{ section.settings.section_background_color }};
+}
+.rh-free-certificate-section .container_rh{
+    max-width: {{ section.settings.container_max_width }}px;
+    margin: 0 auto;
+}
+
+.rh-free-certificate-section .rh__section-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: {{ section.settings.section_header_gap }}px;
+    width: 100%;
+    margin: 0 auto;
+    margin-bottom: {{ section.settings.section_header_margin_bottom }}px;
+}
+.rh-free-certificate-section .rh__text {
+    display: flex;
+    flex-direction: column;
+    gap: {{ section.settings.text_gap }}px;
+    flex: 1;
+}
+.rh-free-certificate-section .rh__section-title {
+    color: {{ section.settings.section_title_color }};
+    font-size: {{ section.settings.section_title_font_size }}px;
+    font-family: 'Everyday Sans', sans-serif;
+    font-weight: 700;
+    line-height: {{ section.settings.section_title_line_height }}px;
+    text-align: {{ section.settings.section_title_text_align }};
+    word-wrap: break-word;
+}
+.rh-free-certificate-section .rh__section-subtitle {
+    color: {{ section.settings.section_subtitle_color }};
+    font-size: {{ section.settings.section_subtitle_font_size }}px;
+    font-family: 'Everyday Sans', sans-serif;
+    font-weight: 400;
+    line-height: {{ section.settings.section_subtitle_line_height }}px;
+    text-align: {{ section.settings.section_subtitle_text_align }};
+    word-wrap: break-word;
+}
+.rh-free-certificate-section .rh__button {
+    display: inline-flex;
+    align-items: center;
+    gap: {{ section.settings.button_gap }}px;
+    padding: {{ section.settings.button_padding_top }}px {{ section.settings.button_padding_right }}px {{ section.settings.button_padding_bottom }}px {{ section.settings.button_padding_left }}px;
+    background: {{ section.settings.button_background_color }};
+    color: {{ section.settings.button_text_color }};
+    text-decoration: none;
+    border-radius: {{ section.settings.button_border_radius }}px;
+    font-family: 'Everyday Sans', sans-serif;
+    font-size: {{ section.settings.button_font_size }}px;
+    font-weight: 500;
+    line-height: {{ section.settings.button_line_height }}px;
+}
+
+/* Section Content Layout */
+.rh__section-content {
+    display: flex;
+    gap: {{ section.settings.section_content_gap }}px;
+    align-items: flex-start;
+}
+
+/* Accordion Wrapper - 55% width on desktop */
+.rh__accordion-wrapper {
+    flex: 0 0 {{ section.settings.accordion_wrapper_width }}%;
+    display: flex;
+    flex-direction: column;
+    gap: {{ section.settings.accordion_wrapper_gap }}px;
+}
+
+/* Accordion Cards */
+.rh__accordion-card {
+    padding: {{ section.settings.accordion_card_padding }}px;
+    background: {{ section.settings.accordion_card_background }};
+    border-radius: {{ section.settings.accordion_card_border_radius }}px;
+    outline: {{ section.settings.accordion_card_outline_width }}px {{ section.settings.accordion_card_outline_color }} solid;
+    outline-offset: -{{ section.settings.accordion_card_outline_width }}px;
+    display: flex;
+    flex-direction: column;
+    gap: {{ section.settings.accordion_card_gap }}px;
+}
+
+.rh__accordion-card.expanded {
+    gap: 22px;
+}
+
+/* Accordion Header */
+.rh__accordion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.rh__accordion-title {
+    color: {{ section.settings.accordion_title_color }};
+    font-size: {{ section.settings.accordion_title_font_size }}px;
+    font-family: 'Everyday Sans', sans-serif;
+    font-weight: 700;
+    line-height: {{ section.settings.accordion_title_line_height }}px;
+    word-wrap: break-word;
+}
+
+/* Toggle Button */
+.rh__accordion-toggle {
+    width: 60px;
+    height: 60px;
+    padding: 12px;
+    background: white;
+    border-radius: 57px;
+    outline: 1.50px #E6EEFC solid;
+    outline-offset: -1.50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.rh__accordion-toggle:hover {
+    transform: scale(1.05);
+}
+
+.rh__toggle-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.rh__chevron {
+    width: 18px;
+    height: 9px;
+    transition: transform 0.3s ease;
+}
+
+.rh__accordion-card.expanded .rh__chevron {
+    transform: rotate(180deg);
+}
+
+/* Accordion Content */
+.rh__accordion-content {
+    display: none;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.rh__accordion-card.expanded .rh__accordion-content {
+    display: flex;
+}
+
+/* Provider Logos Grid */
+.rh__providers-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.rh__provider-item {
+    padding: 12px 16px 12px 12px;
+    background: white;
+    border-radius: 8.60px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: transform 0.2s ease;
+}
+
+.rh__provider-item:hover {
+    transform: translateY(-2px);
+}
+
+.rh__provider-logo {
+    width: 54px;
+    height: 54px;
+    border-radius: 10.80px;
+    object-fit: cover;
+}
+
+.rh__provider-name {
+    color: #0A2540;
+    font-size: 17.21px;
+    font-family: 'Everyday Sans', sans-serif;
+    font-weight: 400;
+    line-height: 25.81px;
+    word-wrap: break-word;
+}
+
+/* Browse All Button */
+.rh__browse-all-btn {
+    padding: 6px 16px;
+    background: #FFFDFF;
+    border-radius: 43px;
+    outline: 1.13px #191919 solid;
+    outline-offset: -1.13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    align-self: flex-start;
+}
+
+.rh__browse-all-btn:hover {
+    background: #f5f5f5;
+    transform: translateY(-1px);
+}
+
+.rh__browse-text {
+    color: #191919;
+    font-size: 14px;
+    font-family: 'Everyday Sans', sans-serif;
+    font-weight: 500;
+    line-height: 20px;
+    word-wrap: break-word;
+}
+
+.rh__browse-arrow {
+    width: 10.90px;
+    height: 10.32px;
+    border: 1.72px #191919 solid;
+    border-left: none;
+    border-bottom: none;
+    transform: rotate(45deg);
+}
+
+/* Image Wrapper - 45% width on desktop */
+.rh__image-wrapper {
+    flex: 0 0 {{ section.settings.image_wrapper_width }}%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.rh__image-wrapper img {
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    object-fit: cover;
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 767px) {
+    .rh-free-certificate-section .rh__section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+    
+    .rh-free-certificate-section .rh__text {
+        gap: 16px;
+    }
+    
+    .rh-free-certificate-section .rh__section-title {
+        font-size: 28px;
+        line-height: 36px;
+    }
+    
+    .rh-free-certificate-section .rh__section-subtitle {
+        font-size: 15px;
+        line-height: 22px;
+    }
+    
+    .rh-free-certificate-section .rh__button {
+        padding: 10px 20px;
+        font-size: 14px;
+        line-height: 20px;
+        align-self: flex-start;
+    }
+    
+    .rh__section-content {
+        flex-direction: column;
+        gap: 30px;
+    }
+    
+    .rh__accordion-wrapper {
+        flex: 1;
+        width: 100%;
+    }
+    
+    .rh__image-wrapper {
+        flex: 1;
+        width: 100%;
+    }
+    
+    .rh__accordion-title {
+        font-size: 24px;
+        line-height: 32px;
+    }
+    
+    .rh__accordion-toggle {
+        width: 50px;
+        height: 50px;
+        padding: 10px;
+    }
+    
+    .rh__toggle-icon {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .rh__chevron {
+        width: 15px;
+        height: 8px;
+        border-width: 2px;
+    }
+    
+    .rh__providers-grid {
+        gap: 8px;
+    }
+    
+    .rh__provider-item {
+        padding: 10px 14px 10px 10px;
+        gap: 10px;
+    }
+    
+    .rh__provider-logo {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .rh__provider-name {
+        font-size: 15px;
+        line-height: 22px;
+    }
+    
+    .rh__browse-all-btn {
+        padding: 5px 14px;
+    }
+    
+    .rh__browse-text {
+        font-size: 13px;
+        line-height: 18px;
+    }
+}
+
+/* Small Mobile Responsive Design */
+@media (max-width: 480px) {
+    .rh-free-certificate-section .rh__section-header {
+        gap: 18px;
+    }
+    
+    .rh-free-certificate-section .rh__text {
+        gap: 14px;
+    }
+    
+    .rh-free-certificate-section .rh__section-title {
+        font-size: 24px;
+        line-height: 32px;
+    }
+    
+    .rh-free-certificate-section .rh__section-subtitle {
+        font-size: 14px;
+        line-height: 20px;
+    }
+    
+    .rh-free-certificate-section .rh__button {
+        padding: 8px 16px;
+        font-size: 13px;
+        line-height: 18px;
+    }
+    
+    .rh__section-content {
+        gap: 25px;
+    }
+    
+    .rh__accordion-card {
+        padding: 20px;
+        gap: 15px;
+    }
+    
+    .rh__accordion-title {
+        font-size: 20px;
+        line-height: 28px;
+    }
+    
+    .rh__accordion-toggle {
+        width: 45px;
+        height: 45px;
+        padding: 8px;
+    }
+    
+    .rh__toggle-icon {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .rh__chevron {
+        width: 12px;
+        height: 6px;
+        border-width: 2px;
+    }
+    
+    .rh__providers-grid {
+        gap: 6px;
+    }
+    
+    .rh__provider-item {
+        padding: 8px 12px 8px 8px;
+        gap: 8px;
+    }
+    
+    .rh__provider-logo {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .rh__provider-name {
+        font-size: 14px;
+        line-height: 20px;
+    }
+    
+    .rh__browse-all-btn {
+        padding: 4px 12px;
+    }
+    
+    .rh__browse-text {
+        font-size: 12px;
+        line-height: 16px;
+    }
+}
+
+/* Tablet Responsive Design */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .rh__section-content {
+        gap: 30px;
+    }
+    
+    .rh__accordion-wrapper {
+        flex: 0 0 55%;
+    }
+    
+    .rh__image-wrapper {
+        flex: 0 0 45%;
+    }
+    
+    .rh__accordion-title {
+        font-size: 26px;
+        line-height: 34px;
+    }
+}
+
+/* Desktop Responsive Design */
+@media (min-width: 1024px) {
+    .rh-free-certificate-section .rh__section-title {
+        font-size: 40px;
+        line-height: 48px;
+    }
+    
+    .rh-free-certificate-section .rh__section-subtitle {
+        font-size: 17px;
+        line-height: 26px;
+    }
+    
+    .rh-free-certificate-section .rh__button {
+        padding: 14px 28px;
+        font-size: 17px;
+        line-height: 26px;
+    }
+    
+    .rh__section-content {
+        gap: 0;
+    }
+    
+    .rh__accordion-wrapper {
+        flex: 0 0 55%;
+    }
+    
+    .rh__image-wrapper {
+        flex: 0 0 45%;
+    }
+    
+    .rh__accordion-title {
+        font-size: 30px;
+        line-height: 38px;
+    }
+}
+
+/* Large Desktop Responsive Design */
+@media (min-width: 1200px) {
+    .rh-free-certificate-section .rh__section-title {
+        font-size: 44px;
+        line-height: 52px;
+    }
+    
+    .rh-free-certificate-section .rh__section-subtitle {
+        font-size: 18px;
+        line-height: 28px;
+    }
+    
+    .rh-free-certificate-section .rh__button {
+        padding: 16px 32px;
+        font-size: 18px;
+        line-height: 28px;
+    }
+    
+    .rh__section-content {
+        gap: 0px;
+    }
+    
+    .rh__accordion-title {
+        font-size: 32px;
+        line-height: 40px;
+    }
+    
+    .rh__provider-name {
+        font-size: 18px;
+        line-height: 26px;
+    }
+}
+{% endstyle %}
+<div class="rh-free-certificate-section">
+        <div class="container_rh">
+            <div class="rh__section-header">
+                <div class="rh__text">
+                    <div class="rh__section-title">{{ section.settings.section_title }}</div>
+                    <div class="rh__section-subtitle">{{ section.settings.section_subtitle }}</div>
+                </div>
+                <a href="{{ section.settings.button_link | default: '#' }}" class="rh__button">{{ section.settings.button_text }}</a>
+            </div>
+            <div class="rh__section-content">
+                <div class="rh__accordion-wrapper">
+                    {% for block in section.blocks %}
+                        {% if block.type == 'accordion_item' %}
+                            <div class="rh__accordion-card{% if block.settings.is_expanded %} expanded{% endif %}" {{ block.shopify_attributes }}>
+                                <div class="rh__accordion-header">
+                                    <div class="rh__accordion-title">{{ block.settings.accordion_title }}</div>
+                                    <div class="rh__accordion-toggle">
+                                        <div class="rh__toggle-icon">
+                                            <svg class="rh__chevron" width="18" height="9" viewBox="0 0 18 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 1L9 8L17 1" stroke="#00235F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="rh__accordion-content">
+                                    <div class="rh__providers-grid">
+                                        {% assign accordion_index = forloop.index %}
+                                        {% for provider_block in section.blocks %}
+                                            {% if provider_block.type == 'provider' and provider_block.settings.provider_name != blank %}
+                                                {% assign parent_value = 'accordion_' | append: accordion_index %}
+                                                {% if provider_block.settings.accordion_parent == parent_value %}
+                                                    <div class="rh__provider-item">
+                                                        {% if provider_block.settings.provider_logo %}
+                                                            <img class="rh__provider-logo" src="{{ provider_block.settings.provider_logo | img_url: '54x54' }}" alt="{{ provider_block.settings.provider_name }}" />
+                                                        {% else %}
+                                                            <img class="rh__provider-logo" src="https://placehold.co/54x54" alt="{{ provider_block.settings.provider_name }}" />
+                                                        {% endif %}
+                                                        <div class="rh__provider-name">{{ provider_block.settings.provider_name }}</div>
+                                                    </div>
+                                                {% endif %}
+                                            {% endif %}
+                                        {% endfor %}
+                                    </div>
+                                    {% if block.settings.browse_all_link %}
+                                        <a href="{{ block.settings.browse_all_link }}" class="rh__browse-all-btn">
+                                            <div class="rh__browse-text">{{ block.settings.browse_all_text }}</div>
+                                            <div class="rh__browse-arrow"></div>
+                                        </a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                <div class="rh__image-wrapper">
+                    {% if section.settings.section_image %}
+                        <img src="{{ section.settings.section_image | img_url: '600x400' }}" alt="{{ section.settings.section_image_alt | default: 'Certificate' }}">
+                    {% else %}
+                        <img src="https://placehold.co/600x400/cccccc/ffffff&text=Certificate" alt="Certificate">
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Accordion functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const accordionCards = document.querySelectorAll('.rh__accordion-card');
+            
+            // Function to close all accordion cards
+            function closeAllCards() {
+                accordionCards.forEach(card => {
+                    card.classList.remove('expanded');
+                });
+            }
+            
+            // Function to open a specific accordion card
+            function openCard(card) {
+                closeAllCards();
+                card.classList.add('expanded');
+            }
+            
+            // Add click event listeners to all accordion toggles
+            accordionCards.forEach(card => {
+                const toggle = card.querySelector('.rh__accordion-toggle');
+                const header = card.querySelector('.rh__accordion-header');
+                
+                // Add click event to both toggle button and header
+                [toggle, header].forEach(element => {
+                    if (element) {
+                        element.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            
+                            // If the card is already expanded, close it
+                            if (card.classList.contains('expanded')) {
+                                card.classList.remove('expanded');
+                            } else {
+                                // Otherwise, open this card and close others
+                                openCard(card);
+                            }
+                        });
+                    }
+                });
+            });
+            
+            // Set the second accordion card (85 Providers) as active by default
+            const secondCard = accordionCards[1]; // Index 1 is the second card
+            if (secondCard) {
+                openCard(secondCard);
+            }
+        });
+    </script>
+
+{% schema %}
+{
+  "name": "RH Free Cert Accordion",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Layout"
+    },
+    {
+      "type": "color",
+      "id": "section_background_color",
+      "label": "Section Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Section Padding Top",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "section_padding_horizontal",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Section Padding Horizontal",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Section Padding Bottom",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "container_max_width",
+      "min": 1200,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "label": "Container Max Width",
+      "default": 1400
+    },
+    {
+      "type": "header",
+      "content": "Content Settings"
+    },
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "Free Certificates From Top Universities"
+    },
+    {
+      "type": "textarea",
+      "id": "section_subtitle",
+      "label": "Section Subtitle",
+      "default": "600+ courses with free certificates from top universities such as Stanford, Georgia Tech, Harvard, and more."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Browse All Collections"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "section_image",
+      "label": "Section Image"
+    },
+    {
+      "type": "text",
+      "id": "section_image_alt",
+      "label": "Section Image Alt Text",
+      "default": "Certificate"
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "section_header_gap",
+      "min": 15,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Section Header Gap",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "section_header_margin_bottom",
+      "min": 20,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "Section Header Margin Bottom",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "text_gap",
+      "min": 15,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Text Gap",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "section_content_gap",
+      "min": 20,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "Section Content Gap",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "accordion_wrapper_width",
+      "min": 40,
+      "max": 70,
+      "step": 5,
+      "unit": "%",
+      "label": "Accordion Wrapper Width",
+      "default": 55
+    },
+    {
+      "type": "range",
+      "id": "accordion_wrapper_gap",
+      "min": 15,
+      "max": 35,
+      "step": 1,
+      "unit": "px",
+      "label": "Accordion Wrapper Gap",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "image_wrapper_width",
+      "min": 30,
+      "max": 60,
+      "step": 5,
+      "unit": "%",
+      "label": "Image Wrapper Width",
+      "default": 45
+    },
+    {
+      "type": "header",
+      "content": "Typography Settings"
+    },
+    {
+      "type": "color",
+      "id": "section_title_color",
+      "label": "Section Title Color",
+      "default": "#101828"
+    },
+    {
+      "type": "range",
+      "id": "section_title_font_size",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Section Title Font Size",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "section_title_line_height",
+      "min": 24,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Section Title Line Height",
+      "default": 44
+    },
+    {
+      "type": "select",
+      "id": "section_title_text_align",
+      "label": "Section Title Text Align",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "color",
+      "id": "section_subtitle_color",
+      "label": "Section Subtitle Color",
+      "default": "#667085"
+    },
+    {
+      "type": "range",
+      "id": "section_subtitle_font_size",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "label": "Section Subtitle Font Size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "section_subtitle_line_height",
+      "min": 16,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Section Subtitle Line Height",
+      "default": 24
+    },
+    {
+      "type": "select",
+      "id": "section_subtitle_text_align",
+      "label": "Section Subtitle Text Align",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Button Settings"
+    },
+    {
+      "type": "range",
+      "id": "button_gap",
+      "min": 5,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Button Gap",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "button_padding_top",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Button Padding Top",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "button_padding_bottom",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Button Padding Bottom",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "button_padding_left",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Button Padding Left",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "button_padding_right",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Button Padding Right",
+      "default": 24
+    },
+    {
+      "type": "color",
+      "id": "button_background_color",
+      "label": "Button Background Color",
+      "default": "#0053E2"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Button Border Radius",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "button_font_size",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "label": "Button Font Size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "button_line_height",
+      "min": 16,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Button Line Height",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Accordion Card Settings"
+    },
+    {
+      "type": "range",
+      "id": "accordion_card_padding",
+      "min": 16,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Accordion Card Padding",
+      "default": 24
+    },
+    {
+      "type": "text",
+      "id": "accordion_card_background",
+      "label": "Accordion Card Background",
+      "default": "linear-gradient(0deg, #F2F3F8 0%, #F2F3F8 100%)",
+      "info": "Enter CSS background value (e.g., color, gradient, image)"
+    },
+    {
+      "type": "range",
+      "id": "accordion_card_border_radius",
+      "min": 10,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Accordion Card Border Radius",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "accordion_card_outline_width",
+      "min": 1,
+      "max": 5,
+      "step": 0.5,
+      "unit": "px",
+      "label": "Accordion Card Outline Width",
+      "default": 1.5
+    },
+    {
+      "type": "color",
+      "id": "accordion_card_outline_color",
+      "label": "Accordion Card Outline Color",
+      "default": "rgba(0, 59, 160, 0.08)"
+    },
+    {
+      "type": "range",
+      "id": "accordion_card_gap",
+      "min": 12,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Accordion Card Gap",
+      "default": 18
+    },
+    {
+      "type": "color",
+      "id": "accordion_title_color",
+      "label": "Accordion Title Color",
+      "default": "#00235F"
+    },
+    {
+      "type": "range",
+      "id": "accordion_title_font_size",
+      "min": 18,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Accordion Title Font Size",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "accordion_title_line_height",
+      "min": 22,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "label": "Accordion Title Line Height",
+      "default": 38
+    }
+  ],
+  "blocks": [
+    {
+      "type": "accordion_item",
+      "name": "Accordion Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "accordion_title",
+          "label": "Accordion Title",
+          "default": "1300+ Universities"
+        },
+        {
+          "type": "checkbox",
+          "id": "is_expanded",
+          "label": "Expanded by Default",
+          "default": false
+        },
+        {
+          "type": "url",
+          "id": "browse_all_link",
+          "label": "Browse All Link"
+        },
+        {
+          "type": "text",
+          "id": "browse_all_text",
+          "label": "Browse All Text",
+          "default": "Browse All"
+        },
+        
+             ]
+     },
+           {
+        "type": "provider",
+        "name": "Provider",
+        "settings": [
+          {
+            "type": "select",
+            "id": "accordion_parent",
+            "label": "Assign to Accordion Item",
+            "options": [
+              {
+                "value": "accordion_1",
+                "label": "1300+ Universities"
+              },
+              {
+                "value": "accordion_2",
+                "label": "85 Providers"
+              },
+              {
+                "value": "accordion_3",
+                "label": "1700+ Institutions"
+              }
+            ],
+            "default": "accordion_1"
+          },
+          {
+            "type": "image_picker",
+            "id": "provider_logo",
+            "label": "Provider Logo"
+          },
+          {
+            "type": "text",
+            "id": "provider_name",
+            "label": "Provider Name",
+            "default": "Provider Name"
+          }
+        ]
+      }
+   ],
+  "presets": [
+    {
+      "name": "SA Free Certificate Accordion",
+      "blocks": [
+        {
+          "type": "accordion_item",
+                     "settings": {
+             "accordion_title": "1300+ Universities",
+             "is_expanded": false,
+             "browse_all_text": "Browse All"
+           }
+        },
+                 {
+           "type": "accordion_item",
+                       "settings": {
+              "accordion_title": "85 Providers",
+              "is_expanded": true,
+              "browse_all_text": "Browse All"
+            }
+         },
+                 {
+           "type": "accordion_item",
+                       "settings": {
+              "accordion_title": "1700+ Institutions",
+              "is_expanded": false,
+              "browse_all_text": "Browse All"
+            }
+                    },
+                                         {
+                       "type": "provider",
+                       "settings": {
+                         "accordion_parent": "accordion_1",
+                         "provider_name": "Stanford University"
+                       }
+                     },
+                     {
+                       "type": "provider",
+                       "settings": {
+                         "accordion_parent": "accordion_1",
+                         "provider_name": "Harvard University"
+                       }
+                     },
+                     {
+                       "type": "provider",
+                       "settings": {
+                         "accordion_parent": "accordion_1",
+                         "provider_name": "MIT"
+                       }
+                     },
+                     {
+                       "type": "provider",
+                       "settings": {
+                         "accordion_parent": "accordion_1",
+                         "provider_name": "Yale University"
+                       }
+                     },
+                     {
+                       "type": "provider",
+                       "settings": {
+                         "accordion_parent": "accordion_1",
+                         "provider_name": "Princeton University"
+                       }
+                     },
+                     {
+                       "type": "provider",
+                       "settings": {
+                         "accordion_parent": "accordion_1",
+                         "provider_name": "Columbia University"
+                       }
+                     },
+                     {
+                       "type": "provider",
+                       "settings": {
+                         "accordion_parent": "accordion_2",
+                         "provider_name": "Coursera"
+                       }
+                     },
+                     {
+                       "type": "provider",
+                       "settings": {
+                         "accordion_parent": "accordion_2",
+                         "provider_name": "edX"
+                       }
+                     },
+                     {
+                       "type": "provider",
+                       "settings": {
+                         "accordion_parent": "accordion_2",
+                         "provider_name": "FutureLearn"
+                       }
+                     },
+                     {
+                       "type": "provider",
+                       "settings": {
+                         "accordion_parent": "accordion_2",
+                         "provider_name": "Udemy"
+                       }
+                     },
+                     {
+                       "type": "provider",
+                       "settings": {
+                         "accordion_parent": "accordion_2",
+                         "provider_name": "LinkedIn Learning"
+                       }
+                     },
+                     {
+                       "type": "provider",
+                       "settings": {
+                         "accordion_parent": "accordion_2",
+                         "provider_name": "Noble Desktop"
+                       }
+                     },
+                     {
+                       "type": "provider",
+                       "settings": {
+                         "accordion_parent": "accordion_3",
+                         "provider_name": "Georgia Tech"
+                       }
+                     },
+                     {
+                       "type": "provider",
+                       "settings": {
+                         "accordion_parent": "accordion_3",
+                         "provider_name": "UC Berkeley"
+                       }
+                     },
+                     {
+                       "type": "provider",
+                       "settings": {
+                         "accordion_parent": "accordion_3",
+                         "provider_name": "University of Michigan"
+                       }
+                     },
+                     {
+                       "type": "provider",
+                       "settings": {
+                         "accordion_parent": "accordion_3",
+                         "provider_name": "University of Pennsylvania"
+                       }
+                     },
+                     {
+                       "type": "provider",
+                       "settings": {
+                         "accordion_parent": "accordion_3",
+                         "provider_name": "Duke University"
+                       }
+                     },
+                     {
+                       "type": "provider",
+                       "settings": {
+                         "accordion_parent": "accordion_3",
+                         "provider_name": "Northwestern University"
+                       }
+                     }
+                  ]
+                }
+              ]
+            }
+{% endschema %}

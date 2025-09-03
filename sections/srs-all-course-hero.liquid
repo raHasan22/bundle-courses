@@ -1,0 +1,351 @@
+{% comment %}
+  SRS All Course Hero Section
+  A dynamic hero section for displaying course information
+{% endcomment %}
+
+{%- liquid
+  assign section_id = 'srs-all-hero-' | append: section.id
+  assign background_image = section.settings.background_image
+  assign title = section.settings.title
+  assign description = section.settings.description
+  assign primary_button_text = section.settings.primary_button_text
+  assign primary_button_url = section.settings.primary_button_url
+  assign secondary_text = section.settings.secondary_text
+  assign show_primary_button = section.settings.show_primary_button
+  assign show_secondary_text = section.settings.show_secondary_text
+  assign section_padding_top = section.settings.section_padding_top
+  assign section_padding_bottom = section.settings.section_padding_bottom
+  assign content_padding_top = section.settings.content_padding_top
+  assign content_padding_left = section.settings.content_padding_left
+  assign content_padding_right = section.settings.content_padding_right
+  assign actions_padding_bottom = section.settings.actions_padding_bottom
+  assign actions_padding_left = section.settings.actions_padding_left
+  assign actions_padding_right = section.settings.actions_padding_right
+-%}
+
+<style>
+  .srs-all-hero {
+    padding: {{ section_padding_top | default: 80 }}px 0 {{ section_padding_bottom | default: 80 }}px;
+  }
+  
+  .srs-all-hero .srs-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  
+  .srs-all-hero .hero-section {
+    position: relative;
+    max-width: 100%;
+    min-height: 400px;
+    border-radius: 24px;
+    overflow: hidden;
+    background: linear-gradient(272deg, rgba(226, 236, 255, 0) 27%, #E2ECFF 55%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 26px;
+  }
+  
+  .srs-all-hero .hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+  }
+  
+  .srs-all-hero .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: {{ content_padding_top | default: 55 }}px {{ content_padding_right | default: 50 }}px 0 {{ content_padding_left | default: 50 }}px;
+    max-width: 632px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  
+  .srs-all-hero .hero-title {
+    color: #00235F;
+    font-size: 50px;
+    font-family: Everyday Sans, sans-serif;
+    font-weight: 700;
+    line-height: 60px;
+    margin: 0;
+  }
+  
+  .srs-all-hero .hero-description {
+    color: #344054;
+    font-size: 16px;
+    font-family: Everyday Sans, sans-serif;
+    font-weight: 400;
+    line-height: 24px;
+    margin: 0;
+  }
+  
+  .srs-all-hero .hero-actions {
+    position: relative;
+    z-index: 2;
+    padding: 0 {{ actions_padding_right | default: 50 }}px {{ actions_padding_bottom | default: 20 }}px {{ actions_padding_left | default: 50 }}px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: auto;
+  }
+  
+  .srs-all-hero .btn {
+    padding: 6px 16px;
+    border-radius: 43px;
+    font-size: 14px;
+    font-family: Everyday Sans, sans-serif;
+    font-weight: 500;
+    line-height: 20px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .srs-all-hero .btn-primary {
+    background: #0053E2;
+    color: white;
+  }
+  
+  .srs-all-hero .btn-primary:hover {
+    background: #0041B3;
+    transform: translateY(-1px);
+  }
+  
+  .srs-all-hero .btn-secondary {
+    background: #FFFDFF;
+    color: #191919;
+    border: 1.13px solid #191919;
+  }
+  
+  .srs-all-hero .btn-secondary:hover {
+    background: #F5F5F5;
+  }
+  
+  .srs-all-hero .btn-text {
+    background: #FFFDFF;
+    color: #191919;
+    border: 1.13px solid transparent;
+  }
+  
+  .srs-all-hero .btn-text:hover {
+    background: #F5F5F5;
+  }
+  
+  .srs-all-hero .share-icon {
+    width: 18.85px;
+    height: 15.49px;
+    background: #06213D;
+  }
+  
+  @media (max-width: 768px) {
+    .srs-all-hero .hero-content {
+      padding: 40px 20px 0;
+      max-width: none;
+    }
+    
+    .srs-all-hero .hero-title {
+      font-size: 32px;
+      line-height: 40px;
+    }
+    
+    .srs-all-hero .hero-actions {
+      padding: 0 20px 20px;
+      flex-wrap: wrap;
+    }
+  }
+</style>
+
+<section class="srs-all-hero" id="{{ section_id }}">
+  <div class="srs-container">
+    <div class="hero-section">
+      {% if background_image %}
+        <img class="hero-background" src="{{ background_image | image_url: width: 1400 }}" alt="{{ background_image.alt | default: 'Hero background' }}" />
+      {% endif %}
+      
+      <div class="hero-content">
+        {% if title != blank %}
+          <h1 class="hero-title">{{ title }}</h1>
+        {% endif %}
+        
+        {% if description != blank %}
+          <p class="hero-description">{{ description }}</p>
+        {% endif %}
+      </div>
+      
+      <div class="hero-actions">
+        {% if show_primary_button and primary_button_text != blank %}
+          <a href="{{ primary_button_url | default: '#' }}" class="btn btn-primary">{{ primary_button_text }}</a>
+        {% endif %}
+        
+        {% if show_secondary_text and secondary_text != blank %}
+          <a href="#" class="btn btn-text">{{ secondary_text }}</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "SRS All Course Hero",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image",
+      "info": "Recommended size: 1400x400px"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Artificial Intelligence Courses and Certifications"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Learn Artificial Intelligence, earn certificates with paid and free online courses from Harvard, Stanford, MIT, University of Pennsylvania and other top universities around the world. Read reviews to decide if a class is right for you."
+    },
+    {
+      "type": "header",
+      "content": "Primary Button"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_primary_button",
+      "label": "Show Primary Button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "primary_button_text",
+      "label": "Primary Button Text",
+      "default": "Follow"
+    },
+    {
+      "type": "url",
+      "id": "primary_button_url",
+      "label": "Primary Button URL"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Text"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary_text",
+      "label": "Show Secondary Text",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "secondary_text",
+      "label": "Secondary Text",
+      "default": "17,844 courses"
+    },
+    {
+      "type": "header",
+      "content": "Spacing Settings"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "Section Padding Top",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 80,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "Section Padding Bottom",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 80,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "content_padding_top",
+      "label": "Content Padding Top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 55,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "content_padding_left",
+      "label": "Content Padding Left",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "content_padding_right",
+      "label": "Content Padding Right",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "actions_padding_bottom",
+      "label": "Actions Padding Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "actions_padding_left",
+      "label": "Actions Padding Left",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "actions_padding_right",
+      "label": "Actions Padding Right",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "SA All Course Hero",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}
